@@ -74,7 +74,7 @@ export default function Contact() {
               <i className="bi bi-envelope-fill me-2"></i> info@suscom.in
             </p>
             <p>
-              <i className="bi bi-telephone-fill me-2"></i> +91 769 745 1009
+              <i className="bi bi-telephone-fill me-2"></i>  +919981343632
             </p>
           </div>
 
@@ -84,7 +84,7 @@ export default function Contact() {
               <i className="bi bi-envelope-fill me-2"></i> dispatch@suscom.in
             </p>
             <p>
-              <i className="bi bi-telephone-fill me-2"></i> +91 882 762 9301
+              <i className="bi bi-telephone-fill me-2"></i> +919340514329
             </p>
           </div>
 
@@ -94,14 +94,14 @@ export default function Contact() {
               <i className="bi bi-envelope-fill me-2"></i> marketing@suscom.in
             </p>
             <p>
-              <i className="bi bi-telephone-fill me-2"></i> +91 808 765 9549
+              <i className="bi bi-telephone-fill me-2"></i>  +919981343632
             </p>
           </div>
 
           <div className="contact-box">
             <h3>Landline</h3>
             <p>
-              <i className="bi bi-telephone-fill me-2"></i> +91 755 492 5469
+              <i className="bi bi-telephone-fill me-2"></i> +919340514329
             </p>
           </div>
         </div>

@@ -1,15 +1,30 @@
 import React from "react";
 import { FaPhone } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import img1 from "./Images1/S1.png";
-import img2 from "./Images1/Cable.gif";
+
+import img2 from "./Images1/Vision.png";
+import Slide1 from "./Images1/S1.png";
+import Slide2 from "./Images1/S2.png";
+import Slide3 from "./Images1/S3.png";
+import Slide4 from "./Images1/S4.png";
+import Slide5 from "./Images1/S5.png";
+import Slide6 from "./Images1/S6.png";
+
 import "./Style/About.css";
+
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 
 function About() {
   const navigate = useNavigate();
 
+  const slides = [Slide1, Slide2, Slide3, Slide4, Slide5, Slide6];
+
   return (
     <div className="container py-5 about-page">
+
       {/* Heading Section */}
       <div className="text-center mb-5">
         <h1 className="main-heading">
@@ -22,35 +37,49 @@ function About() {
       </div>
 
       {/* About Row */}
-      <div className="row align-items-center g-5">
+      <div className="row align-items-center g-5 about-section">
+        
         <div className="col-md-5 text-center">
-          <img src={img1} alt="Industry" className="about-img shadow-lg" />
+          <Swiper
+            modules={[Pagination, Autoplay]}
+            pagination={{ clickable: true }}
+            autoplay={{ delay: 2500 }}
+            loop={true}
+            className="about-slider shadow-lg"
+          >
+            {slides.map((src, index) => (
+              <SwiperSlide key={index}>
+                <img src={src} className="about-img" alt={`slide-${index}`} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
+
         <div className="col-md-7">
           <h3 className="section-title">Reliable & Advanced Solutions</h3>
           <p className="section-text">
             From industrial automation to advanced connectivity solutions, we
-            deliver premium components with global express delivery. Engineered
-            with precision and tested for durability, our solutions offer
-            consistent performance and long-term reliability—making us a trusted
-            partner for industries worldwide.
+            deliver premium components with global express delivery.
+            Engineered with precision and tested for durability, our solutions
+            offer consistent performance and long-term reliability—making us a
+            trusted partner for industries worldwide.
           </p>
         </div>
       </div>
 
       {/* Vision Row */}
-      <div className="row align-items-center g-5 mt-5 flex-column-reverse flex-md-row">
+      <div className="row align-items-center g-5 mt-3 flex-column-reverse flex-md-row vision-section">
+        
         <div className="col-md-7">
           <h3 className="section-title">Our Vision</h3>
           <p className="section-text">
             We are a rapidly growing Industry and currently a leading
-            manufactures standardized and custom cables and cable systems
-            supported by the highest level of industrial engineering competence
-            and services. Our product range reflects the cutting edge of high
-            technology. We are always alert to market conditions and make
-            endeavors to provide latest products technology and services.
+            manufacturer of standardized and custom cables supported by
+            industrial engineering excellence. We stay alert to market trends
+            and deliver advanced products, technology, and services.
           </p>
         </div>
+
         <div className="col-md-5 text-center">
           <img src={img2} alt="Vision" className="about-img shadow-lg" />
         </div>
@@ -71,11 +100,11 @@ function About() {
         </p>
 
         <div className="row mt-4 g-4">
+          
           <div className="col-md-4">
             <div className="why-card">
               <h4>
-                <i className="bi bi-check-circle-fill me-2"></i> Certified
-                Excellence
+                <i className="bi bi-check-circle-fill me-2"></i> Certified Excellence
               </h4>
               <p>ISO 9001-2015 and CE certified quality systems.</p>
             </div>
@@ -100,8 +129,10 @@ function About() {
               <p>Premium support & guaranteed high-quality products.</p>
             </div>
           </div>
+
         </div>
       </div>
+
     </div>
   );
 }

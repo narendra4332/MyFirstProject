@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   collection,
   getDocs,
@@ -11,7 +11,7 @@ import { auth, db } from "../../Firebase";
 import Pagination from "../Products/Pagination";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
-import Sidebar from "./Sidebar"; // ✅ Sidebar ko import kiya
+import Sidebar from "./Sidebar";
 import "./Style/Product.css";
 import "./Style/common.css";
 
@@ -20,7 +20,7 @@ function Product({ addToCart }) {
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [user, setUser] = useState(null);
   const [role, setRole] = useState("user");
-  const [selectedCategory, setSelectedCategory] = useState(""); // ✅ Selected category track karna
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [newProduct, setNewProduct] = useState({
     Name: "",
     Category: "",
@@ -29,9 +29,32 @@ function Product({ addToCart }) {
   });
   const [editingProduct, setEditingProduct] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [searchTerm, setSearchTerm] = useState(""); // ✅ Search ke liye state
-  const [sortOrder, setSortOrder] = useState("asc"); // ✅ Sorting ke liye state
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortOrder, setSortOrder] = useState("asc");
   const productsPerPage = 6;
+
+  // ⭐ Product section reference
+  const productRef = useRef(null);
+
+  // ⭐ Scroll to product list
+  const scrollToProducts = () => {
+    if (productRef.current) {
+      productRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  // ⭐ Category change + Scroll
+  const handleCategoryChange = (cat) => {
+    setSelectedCategory(cat);
+    setCurrentPage(1);
+    scrollToProducts();
+  };
+
+  // ⭐ Pagination change + Scroll
+  const paginate = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    scrollToProducts();
+  };
 
   useEffect(() => {
     const fetchUserRole = async () => {
@@ -57,12 +80,11 @@ function Product({ addToCart }) {
         ...doc.data(),
       }));
       setProducts(productsData);
-      setFilteredProducts(productsData); // ✅ Initially sabhi products dikhayenge
+      setFilteredProducts(productsData);
     };
     fetchProducts();
   }, []);
 
-  // ✅ Category ke hisaab se products filter karna
   useEffect(() => {
     if (selectedCategory) {
       setFilteredProducts(
@@ -78,7 +100,7 @@ function Product({ addToCart }) {
     try {
       const docRef = await addDoc(collection(db, "Products"), {
         Name: newProduct.Name,
-        Category: newProduct.Category, // ✅ Category add ki
+        Category: newProduct.Category,
         ImageURL: newProduct.ImageURL,
       });
       setProducts([...products, { id: docRef.id, ...newProduct }]);
@@ -109,21 +131,18 @@ function Product({ addToCart }) {
   useEffect(() => {
     let tempProducts = products;
 
-    // ✅ Category Filter
     if (selectedCategory) {
       tempProducts = tempProducts.filter(
         (product) => product.Category === selectedCategory
       );
     }
 
-    // ✅ Search Filter
     if (searchTerm) {
       tempProducts = tempProducts.filter((product) =>
         product.Name.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
-    // ✅ Sorting (A-Z)
     tempProducts.sort((a, b) =>
       sortOrder === "asc"
         ? a.Name.localeCompare(b.Name)
@@ -133,7 +152,6 @@ function Product({ addToCart }) {
     setFilteredProducts(tempProducts);
   }, [selectedCategory, searchTerm, sortOrder, products]);
 
-  // ✅ Sorting Toggle Function
   const toggleSortOrder = () => {
     setSortOrder(sortOrder === "asc" ? "desc" : "asc");
   };
@@ -148,15 +166,16 @@ function Product({ addToCart }) {
   return (
     <div className="my-5 container1">
       <div className="product-container">
-        <Sidebar setSelectedCategory={setSelectedCategory} />
-        {/* ✅ Sidebar ko yaha add kiya */}
-        <div className="product-list">
+        
+        {/* ⭐ Sidebar with scroll */}
+        <Sidebar setSelectedCategory={handleCategoryChange} />
+
+        <div className="product-list" ref={productRef}>
           <h1 className="text-center fw-bold">
             <i className="bi bi-cart-check me-2"></i>Products
             <i className="bi bi-check-circle ms-2"></i>
           </h1>
-          {/* ✅ Search Bar & Sort Button */}
-          {/* ✅ Search Bar & Sort Button (Responsive) */}
+
           <div className="search-sort-container">
             <input
               type="text"
@@ -187,10 +206,11 @@ function Product({ addToCart }) {
             editingProduct={editingProduct}
             handleEditProduct={handleEditProduct}
           />
+
           <Pagination
             productsPerPage={productsPerPage}
             totalProducts={filteredProducts.length}
-            paginate={setCurrentPage}
+            paginate={paginate}
             currentPage={currentPage}
           />
         </div>

@@ -12,7 +12,15 @@
   color: #222;
   margin-bottom: 20px;
 }
-
+.train-title::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(to right, #2193b0, #6dd5ed);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
 /* Train movement track */
 .train-track {
   display: flex;
@@ -23,16 +31,21 @@
 /* Each "train boggie" box */
 .train-box {
   width: 250px;
-  /* height: 180px; */
-  margin-right: 20px;
+  height: 200px;
   flex-shrink: 0;
-  padding: 20px;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .train-box img {
   width: 100%;
   height: fit-content;
   object-fit: cover;
+  border-radius: 10px;
+
 }
 
 /* Keyframe animation (train slide) */

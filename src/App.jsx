@@ -16,6 +16,7 @@ import Contact from "./Pages/Contact/Contact";
 import Orders from "./Pages/Orders/Orders";
 import "./App.css";
 import Auth from "./Pages/Authantication/Auth";
+import ScrollToTop from "./Components/ScrollToTop";
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -58,6 +59,7 @@ function App() {
 
   return (
     <Router basename="/">
+      <ScrollToTop/>
       <Header cart={cart} userRole={adminRole} handleLogout={handleLogout} />
 
       <Routes>

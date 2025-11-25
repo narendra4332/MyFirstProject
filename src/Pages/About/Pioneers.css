@@ -1,0 +1,168 @@
+
+
+.pioneers-title {
+  font-size: 35px;
+  font-weight: 700;
+  /* color: #FFF; */
+  margin-bottom: 0px;
+  position: relative;
+  display: inline-block;
+}
+
+.pioneers-desc {
+font-size: 17px;
+  /* color: #FFF; */
+  max-width: 700px;
+  line-height: 1.6;
+  padding-bottom: 20PX;
+}
+
+.pioneers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  justify-content: center;
+}
+
+.pioneer-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  background: url("./Images1/BG-Designe.png");
+  
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.pioneer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.pioneer-image img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  flex-shrink: 0;
+}
+
+.pioneer-name {
+  display: inline-block;
+  /* background: linear-gradient(135deg, #d32f2f, #a31010); */
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin-bottom: 12px;
+  /* box-shadow: 0 4px 10px rgba(211, 47, 47, 0.4); */
+  /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
+  /* text-align: center; */
+}
+
+/* .pioneer-name:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(211, 47, 47, 0.6);
+} */
+
+.pioneer-card h3 {
+  /* background: linear-gradient(135deg, #d32f2f, #a31010); */
+  /* background: linear-gradient(135deg, #d32f2f, #ff6b6b); */
+  background: #fff;
+
+  padding: 8px 20px;
+  border-radius: 3px;
+  /* border: 1px solid #fff; */
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #16293c;
+  /* line-height: 1; */
+}
+
+.pioneer-card .role {
+  background-color: #fff;
+  padding: 5px 20px;
+  border-radius: 3px;
+  /* border: 1px solid #fff; */
+  font-size: 12px;
+  color: #16293c;
+  font-weight: 600;
+  /* margin-bottom: 0px; */
+  text-transform: uppercase;
+}
+
+/* 📱 Tablet & Mobile Responsive */
+@media (max-width: 992px) {
+  .pioneer-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .pioneer-image img {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 15px;
+  }
+
+  .pioneer-name {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .pioneer-card h3 {
+    font-size: 16px;
+  }
+
+  .pioneer-card .role {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .pioneers-title {
+    font-size: 22px;
+  }
+
+  .pioneers-desc {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .pioneer-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .pioneer-image img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .pioneer-name {
+    font-size: 13px;
+    padding: 6px 14px;
+  }
+
+  .pioneer-card h3 {
+    font-size: 15px;
+  }
+
+  .pioneer-card .role {
+    font-size: 11px;
+  }
+}

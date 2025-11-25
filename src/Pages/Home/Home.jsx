@@ -45,13 +45,14 @@ function Home({ HomePageCount }) {
       <ProductSlider products={products} />
 
       <OEMPartners
+        className="Home-Border"
         images={aboutImageList}
-        title="OUR DELIGHTED CUSTOMER"
+        title=""
         speed={10}
       />
 
       {/* WhatsApp Button */}
-      <div className="text-center mt-5">
+      <div className="text-center mt-4">
         <a
           href={`https://wa.me/${whatsappNumber}`}
           target="_blank"

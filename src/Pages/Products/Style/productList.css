@@ -23,6 +23,7 @@
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
   border: 1px solid #9999996b;
   transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  background-color: #333;
 }
 
 /* Hover Effect */

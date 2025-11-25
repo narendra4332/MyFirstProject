@@ -20,19 +20,18 @@
 .button-dox {
   display: flex;
 }
-
 /* -------------------- BRAND IMAGE RESPONSIVE -------------------- */
 .container-fluid img {
-  width: 80px;
+  width: 110px;
   height: 80px;
-  object-fit: contain;     /* Image distortion ko roke */
-  max-width: 100%;         /* Fully responsive */
+  object-fit: contain; /* Image distortion ko roke */
+  max-width: 100%; /* Fully responsive */
 }
 
 /* Small Screens - Image Smaller */
 @media (max-width: 480px) {
   .container-fluid img {
-    width: 55px;
+    width: 80px;
     height: 55px;
   }
 }
@@ -128,18 +127,18 @@
 
 /* -------------------- CART BUTTON -------------------- */
 .cart-btn {
-  color: #2193b0;
-  border-color: #2193b0;
   display: flex;
   align-items: center;
   width: fit-content;
-}
-
-.cart-btn:hover {
+  margin-bottom: 20px;
   background-color: #2193b0;
   color: white;
 }
 
+.cart-btn:hover {
+  background-color: rgba(33, 147, 176, 0.45);
+  color: white;
+}
 .butoon-style {
   display: flex;
   justify-content: center;

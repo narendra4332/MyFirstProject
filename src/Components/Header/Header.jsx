@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Header.css";
-import SES from "./Images/SES.png"
+import SES from "./Images/Ses1.png"
 import {
   FaShoppingCart,
   FaUserShield,
@@ -15,14 +15,21 @@ import {
 export default function Header({ cart, handleLogout, userRole }) {
   const location = useLocation();
 
+  const closeMenu = () => {
+    const navbar = document.querySelector(".navbar-collapse");
+    if (navbar && navbar.classList.contains("show")) {
+      navbar.classList.remove("show");
+    }
+  };
+
   const activeLink = (path) =>
     `nav-link text-dark ${location.pathname === path ? "active" : ""}`;
 
   return (
-    <nav className="navbar navbar-expand-lg bg-light py-2 fixed-top shadow-sm">
+    <nav className="navbar navbar-expand-lg bg-light  py-2 fixed-top shadow-sm">
       <div className="container-fluid">
 
-        <Link className="navbar-brand" to="/">
+        <Link className="navbar-brand" to="/" onClick={closeMenu}>
           <span className="brand-name"><img src={SES} alt="" /></span>
         </Link>
 
@@ -39,34 +46,33 @@ export default function Header({ cart, handleLogout, userRole }) {
           <ul className="navbar-nav mx-auto">
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/")} to="/">
+              <Link className={activeLink("/")} to="/" onClick={closeMenu}>
                 <FaHome className="me-1" /> Home
               </Link>
             </li>
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/About")} to="/About">
+              <Link className={activeLink("/About")} to="/About" onClick={closeMenu}>
                 <FaInfoCircle className="me-1" /> About
               </Link>
             </li>
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/Product")} to="/Product">
+              <Link className={activeLink("/Product")} to="/Product" onClick={closeMenu}>
                 <FaBoxOpen className="me-1" /> Products
               </Link>
             </li>
 
-            {/* ⭐ ADMIN ONLY MENU OPTION */}
             {userRole === "admin" && (
               <li className="nav-item px-3">
-                <Link className={activeLink("/Orders")} to="/Orders">
+                <Link className={activeLink("/Orders")} to="/Orders" onClick={closeMenu}>
                   <FaComments className="me-1" /> Inquiries
                 </Link>
               </li>
             )}
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/Contact")} to="/Contact">
+              <Link className={activeLink("/Contact")} to="/Contact" onClick={closeMenu}>
                 <FaPhoneAlt className="me-1" /> Contact Us
               </Link>
             </li>
@@ -74,18 +80,20 @@ export default function Header({ cart, handleLogout, userRole }) {
 
           <div className="d-flex align-items-center">
 
-            <Link className="btn btn-sm cart-btn me-2" to="/Cart">
+            <Link className="btn btn-sm cart-btn me-2" to="/Cart" onClick={closeMenu}>
               <FaShoppingCart className="me-1" />
               Inquiry Cart ({cart.length})
             </Link>
 
-            {/* ⭐ ADMIN ONLY LOGOUT BUTTON */}
             {userRole === "admin" && (
               <button
-                className="btn btn-outline-danger btn-sm"
-                onClick={handleLogout}
+                className="btn bg-danger text-light p-1 btn-sm cart-btn"
+                onClick={() => {
+                  handleLogout();
+                  closeMenu();
+                }}
               >
-                <FaUserShield className="me-1" /> Logout
+                <FaUserShield className="me-1"/> Logout
               </button>
             )}
           </div>

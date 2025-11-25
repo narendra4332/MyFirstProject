@@ -1,60 +1,41 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
-import s1 from "../../assets/s1.jpg";
-import s4 from "../../assets/s4.jpg";
-import s5 from "../../assets/s5.png";
-import s6 from "../../assets/s6.jpg";
-import "./Style/Slideshow.css"; // Importing the updated CSS file
+import B1 from "./Images1/B1.png";
+import B2 from "./Images1/B2.png";
+import B3 from "./Images1/B3.png";
+import B4 from "./Images1/B4.png";
+import B5 from "./Images1/B5.png";
 
-const homePageData = [
-  {
-    id: 0,
-    image: s1,
-    title: "Encoder Cables",
-    description:
-      "An encoder cable transmits encoder output, which may include multiple channels, to a control device.",
-  },
-  {
-    id: 1,
-    image: s4,
-    title: "Shielded Multi Core Wires",
-    description: "Provides long-distance connectivity.",
-  },
-  {
-    id: 2,
-    image: s5,
-    title: "Servo Drive System",
-    description:
-      "Special electronic amplifier used to power electric servomechanisms.",
-  },
-  {
-    id: 3,
-    image: s6,
-    title: "Heavy Duty Connectors",
-    description: "Robot Connectivity.",
-  },
-];
+
+
+
+import "./Style/Slideshow.css";
+
+const bgImages = [B1,B2,B3,B4,B5]; // Just images change
 
 function Slideshow({ HomePageCount }) {
   return (
-    <div className="slideshow-container">
-      {homePageData
-        .filter((item) => item.id === HomePageCount)
-        .map((item) => (
-          <div key={item.id} className="slide fade-in">
-            <img src={item.image} className="background" alt={item.title} />
-            <div className="text-style">
-              <h1>{item.title}</h1>
-              <p>{item.description}</p>
-              <Link to="/Product">
-                <button className="slide-button">
-                  Go to Products <FaArrowRight />
-                </button>
-              </Link>
-            </div>
-          </div>
-        ))}
+    <div
+      className="slideshow-container"
+      style={{ backgroundImage: `url(${bgImages[HomePageCount]})` }}
+    >
+      <div className="overlay"></div>
+
+      {/* 🔥 FIXED TEXT AREA — SAME EVERY TIME */}
+      <div className="text-style fade-in">
+        <h1>Industrial Automation Products</h1>
+        <p>
+          High-quality cables, connectors, and automation components designed for
+          reliable industrial performance.
+        </p>
+
+        <Link to="/Product">
+          <button className="slide-button">
+            Explore Products <FaArrowRight />
+          </button>
+        </Link>
+      </div>
     </div>
   );
 }

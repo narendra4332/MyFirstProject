@@ -25,3 +25,8 @@
   background-color: #007bff;
   color: white;
 }
+@media (max-width: 480px) {
+.sidebar {
+  margin-top: 5px;
+}
+}

@@ -16,7 +16,7 @@ body {
 }
 
 .whatsapp-button {
-  background: #25d366;
+  background: #007F5F; /* Professional Emerald Green */
   color: white;
   border: none;
   padding: 10px 20px;
@@ -26,9 +26,9 @@ body {
   transition: background 0.3s ease-in-out;
   text-decoration: none;
   margin-top: 20px;
-  margin-bottom: 20px;
+    margin-bottom: 20px;
 }
 
 .whatsapp-button:hover {
-  background: #1da851;
+  background: #00664C; /* Darker professional hover */
 }

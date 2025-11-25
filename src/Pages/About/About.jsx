@@ -6,6 +6,7 @@ import c2 from "./Images/cert2.jpg";
 import c3 from "./Images/cert3.jpg";
 
 import OEMPartners from "../../Components/OEMPartners";
+import Pioneers from "./Pioneers";
 const aboutImages = import.meta.glob("./Images/*.{png,jpg,jpeg}", {
   eager: true,
 });
@@ -15,15 +16,15 @@ export default function About() {
   const [selectedImage, setSelectedImage] = useState(null);
 
   const extraCompanies = [
-    { title: "SUSCOM GROUP", color: "btn-danger", link: "" },
-    { title: "SUSCOM ELECTROMECHNICAL", color: "btn-primary", link: "" },
-    { title: "SUSCOM AGRO FOODS", color: "btn-success", link: "#" },
-    { title: "SUSCOM INFORMATION TECHNOLOGY", color: "btn-info", link: "#" },
-    { title: "SUSCOM INFRA", color: "btn-warning", link: "#" },
-    { title: "SUSCOM ACADEMY", color: "btn-secondary", link: "#" },
-    { title: "SUSMECH ENTERPRISES", color: "btn-dark", link: "#" },
-    { title: "SIDESH INFO-TECH SYSTEM", color: "btn-light border", link: "#" },
-    { title: "SUSCOM FOUNDATION", color: "btn-outline-primary", link: "#" },
+    { title: "SUSCOM GROUP", color: "btn-danger", link: "https://suscomgroup.in/" },
+    { title: "SUSCOM ELECTROMECHNICAL", color: "btn-primary", link: "https://suscom.in/home" },
+    { title: "SUSCOM AGRO FOODS", color: "btn-success", link: "https://suscomagro.in" },
+    { title: "SUSCOM INFORMATION TECHNOLOGY", color: "btn-info", link: "https:/suscominfotech.in" },
+    { title: "SUSCOM INFRA", color: "btn-warning", link: "https://suscomgroup.in/suscom-infrastructure/" },
+    { title: "SUSCOM ACADEMY", color: "btn-secondary", link: "https://suscomgroup.in/suscom-academy/" },
+    { title: "SUSMECH ENTERPRISES", color: "btn-dark", link: "https://suscomgroup.in/susmech-interprises/" },
+    { title: "SIDESH INFO-TECH SYSTEM", color: "btn-light border", link: "https://suscomgroup.in/sidesh-info-tech-system/" },
+    { title: "SUSCOM FOUNDATION", color: "btn-outline-primary", link: "https://suscomgroup.in/suscom-foundation/" },
   ];
 
   return (
@@ -32,6 +33,9 @@ export default function About() {
         className="about-container container py-5"
         style={{ marginTop: "60px" }}
       >
+        <div className="section-container mb-4 rounded-3 shadow-lg bg-light text-dark">
+        <Pioneers/>
+        </div>
         {/* SUSCOM GROUP Section */}
         <div className="section-container mb-4 rounded-3 shadow-lg bg-light text-dark text-center">
           <h2 className="fw-bold my-Color1">
@@ -47,11 +51,8 @@ export default function About() {
             connectivity with best price assurance and fastest delivery across
             the world.
           </p>
-        </div>
-
         {/* ALL COMPANIES */}
-        <div className="p-4 mb-4 rounded-3 shadow-lg bg-white">
-          <div className="d-flex flex-wrap justify-content-center gap-3">
+           <div className="d-flex flex-wrap justify-content-center gap-3">
             {extraCompanies.map((item, index) => (
               <button
                 key={index}
@@ -63,9 +64,12 @@ export default function About() {
               </button>
             ))}
           </div>
+          
         </div>
+        
         {/* Certificates Section */}
-        <div className="certificates-section text-center p-4 mt-5 rounded-3 shadow-lg bg-white">
+                <div className="section-container mb-4 rounded-3 shadow-lg bg-light text-dark text-center">
+
           <h2 className="fw-bold text-dark p-4">
             <i className="bi bi-award-fill"></i> OUR CERTIFICATES
           </h2>

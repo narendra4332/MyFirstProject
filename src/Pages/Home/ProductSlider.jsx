@@ -8,7 +8,7 @@ import "./Style/ProductSlider.css";
 
 function ProductSlider({ products }) {
   const settings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 800,
     slidesToShow: 4,
@@ -22,7 +22,7 @@ function ProductSlider({ products }) {
       { breakpoint: 992, settings: { slidesToShow: 2, arrows: false } },
       {
         breakpoint: 768,
-        settings: { slidesToShow: 1, arrows: false, dots: true },
+        settings: { slidesToShow: 1, arrows: false, dots: false },
       },
     ],
   };
@@ -31,7 +31,7 @@ function ProductSlider({ products }) {
 
   return (
     <div className="slider-section container py-5">
-      <h2 className="text-center fw-bold text-dark mb-4">
+      <h2 className="fw-bold text-dark mb-4">
         <i className="bi bi-box-seam me-2"></i> Our Products
       </h2>
       <Slider {...settings} className="product-slider">

@@ -5,11 +5,13 @@ function ProductCard() {
   const [HomePageCount, setHomePageCount] = useState(0);
 
   useEffect(() => {
-    setInterval(() => {
+    const interval = setInterval(() => {
       setHomePageCount((count) => {
-        return count === 2 ? 0 : count + 1;
+        return count === 4 ? 0 : count + 1;
       });
     }, 5000);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
