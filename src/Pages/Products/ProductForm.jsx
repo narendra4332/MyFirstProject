@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../Firebase";
-import { defaultCategories } from "./Data/categories";  // 🔥 Imported
+import { defaultCategories } from "./Data/categories"; // 🔥 Imported
 import "./Style/addProductForm.css";
 
 function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
@@ -22,7 +22,6 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
         setCategories([
           ...new Set([...defaultCategories, ...fetchedCategories]),
         ]);
-
       } catch (error) {
         console.error("Error fetching categories:", error);
       }
@@ -59,7 +58,6 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
       } else {
         console.error("ImgBB Upload Failed:", data);
       }
-
     } catch (error) {
       console.error("Error uploading to ImgBB:", error);
     }
@@ -69,7 +67,6 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
 
   return (
     <div className="add-product-form p-4 mb-2 shadow-sm rounded">
-
       <input
         type="text"
         className="form-control mb-2"
@@ -92,7 +89,6 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
             {category}
           </option>
         ))}
-
       </select>
 
       <input
@@ -113,10 +109,13 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
         />
       )}
 
-      <button className="btn btn-success w-100" onClick={handleAddProduct}>
+      <button
+        type="button"
+        className="btn btn-success w-100"
+        onClick={handleAddProduct}
+      >
         Add Product
       </button>
-
     </div>
   );
 }

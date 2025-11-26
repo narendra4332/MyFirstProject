@@ -11,6 +11,7 @@ function ProductList({
   handleEditProduct,
 }) {
   const [fullscreenImage, setFullscreenImage] = useState(null);
+  const [addedProducts, setAddedProducts] = useState([]); // 🔥 Added
 
   return (
     <div className="product-list-container">
@@ -18,6 +19,7 @@ function ProductList({
         <div className="product-grid">
           {products.map((product) => (
             <div key={product.id} className="product-card">
+              
               <img
                 src={product.ImageURL}
                 alt={product.Name}
@@ -25,9 +27,33 @@ function ProductList({
                 onClick={() => setFullscreenImage(product.ImageURL)}
                 style={{ cursor: "pointer" }}
               />
+
               <h3 className="product-name">{product.Name}</h3>
 
-              {role === "admin" ? (
+              {/* 🔥 USER MODE */}
+              {role !== "admin" ? (
+                <button
+  type="button"
+  className={`btn1 btn-add ${
+    addedProducts.includes(product.id) ? "added" : ""
+  }`}
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    addToCart(product);
+
+    setAddedProducts((prev) =>
+      prev.includes(product.id) ? prev : [...prev, product.id]
+    );
+  }}
+  disabled={addedProducts.includes(product.id)}
+>
+  {addedProducts.includes(product.id) ? "Added ✓" : "Add to Cart"}
+</button>
+
+              ) : (
+                /* 🔥 ADMIN MODE */
                 <div className="admin-controls">
                   <button
                     className="btn btn-success"
@@ -42,13 +68,6 @@ function ProductList({
                     Delete
                   </button>
                 </div>
-              ) : (
-                <button
-                  className="btn1 btn-add"
-                  onClick={() => addToCart(product)}
-                >
-                  Add to Inquiry
-                </button>
               )}
             </div>
           ))}
@@ -67,7 +86,7 @@ function ProductList({
         </div>
       )}
 
-      {/* Edit Product Modal (same as before) */}
+      {/* Edit Product Modal */}
       {editingProduct && (
         <div className="edit-product-modal">
           <h3>Edit Product</h3>
@@ -104,7 +123,10 @@ function ProductList({
           <button className="btn btn-success me-2" onClick={handleEditProduct}>
             Save
           </button>
-          <button className="btn btn-dark" onClick={() => setEditingProduct(null)}>
+          <button
+            className="btn btn-dark"
+            onClick={() => setEditingProduct(null)}
+          >
             Cancel
           </button>
         </div>

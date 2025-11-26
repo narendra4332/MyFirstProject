@@ -1,5 +1,6 @@
 import React from "react";
 import "./Contact.css";
+import { Helmet } from "react-helmet-async";
 
 export default function Contact() {
   const offices = [
@@ -45,7 +46,7 @@ export default function Contact() {
       city: "BHOPAL (M.P.)",
       address:
         "Factory: Plot no. 78,79,80 Khasra No. 26, Khejra Bhanpur, Mohali Bhopal (M.P.)",
-     map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.000000000!2d77.5000000!3d23.2900000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c687a00000000%3A0x000000000000000!2sKhejra%20Bhanpur%2C%20Bhopal!5e0!3m2!1sen!2sin!4v1700000000002",
+      map: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.000000000!2d77.5000000!3d23.2900000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c687a00000000%3A0x000000000000000!2sKhejra%20Bhanpur%2C%20Bhopal!5e0!3m2!1sen!2sin!4v1700000000002",
       team: [
         {
           name: "Mr. Surendra Patel",
@@ -58,6 +59,43 @@ export default function Contact() {
 
   return (
     <div className="contact-container">
+      <Helmet>
+        <title>
+          Contact Us | Suscom Energy Solutions | Offices in Bhopal & Indore
+        </title>
+
+        <meta
+          name="description"
+          content="Contact Suscom Energy Solutions for industrial automation cables, connectors, CNC cables, engineering support, dispatch, marketing, and finance. Offices located in Bhopal and Indore."
+        />
+
+        <meta
+          name="keywords"
+          content="Suscom contact, Suscom Energy Solutions contact, Bhopal office, Indore office, industrial cables support, dispatch, marketing, finance"
+        />
+
+        <link rel="canonical" href="https://suscomenergy.com/contact" />
+
+        {/* ⭐ OG Tags */}
+        <meta property="og:title" content="Contact Suscom Energy Solutions" />
+        <meta
+          property="og:description"
+          content="Connect with Suscom Energy Solutions for industrial connectors, cables, assemblies, and customer support. Offices in Bhopal & Indore."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://suscomenergy.com/contact" />
+        <meta property="og:image" content="/logo192.png" />
+
+        {/* ⭐ Twitter Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contact Suscom Energy Solutions" />
+        <meta
+          name="twitter:description"
+          content="Reach our support, marketing, finance, and dispatch departments. Suscom Bhopal & Indore offices."
+        />
+        <meta name="twitter:image" content="/logo192.png" />
+      </Helmet>
+
       {/* Main Contact Card */}
       <div className="contact-card">
         <h2 className="contact-heading">
@@ -74,7 +112,7 @@ export default function Contact() {
               <i className="bi bi-envelope-fill me-2"></i> info@suscom.in
             </p>
             <p>
-              <i className="bi bi-telephone-fill me-2"></i>  +919981343632
+              <i className="bi bi-telephone-fill me-2"></i> +919981343632
             </p>
           </div>
 
@@ -94,7 +132,7 @@ export default function Contact() {
               <i className="bi bi-envelope-fill me-2"></i> marketing@suscom.in
             </p>
             <p>
-              <i className="bi bi-telephone-fill me-2"></i>  +919981343632
+              <i className="bi bi-telephone-fill me-2"></i> +919981343632
             </p>
           </div>
 

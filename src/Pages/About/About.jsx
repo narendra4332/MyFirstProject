@@ -7,6 +7,7 @@ import c3 from "./Images/cert3.jpg";
 
 import OEMPartners from "../../Components/OEMPartners";
 import Pioneers from "./Pioneers";
+import { Helmet } from "react-helmet-async";
 const aboutImages = import.meta.glob("./Images/*.{png,jpg,jpeg}", {
   eager: true,
 });
@@ -29,6 +30,41 @@ export default function About() {
 
   return (
     <>
+    <Helmet>
+  <title>About Us | Suscom Energy Solutions | Industrial Automation & Cable Assemblies</title>
+
+  <meta
+    name="description"
+    content="Suscom Energy Solutions is a leading manufacturer and distributor of industrial connectors, customized cable assemblies, encoder cables, CNC cables, power cables, and automation solutions with global delivery."
+  />
+
+  <meta
+    name="keywords"
+    content="About Suscom, Suscom Energy Solutions, industrial automation, cable assemblies, encoder cables, CNC cables, cable manufacturer India"
+  />
+
+  <link rel="canonical" href="https://suscomenergy.com/about" />
+
+  {/* OG Tags */}
+  <meta property="og:title" content="About Suscom Energy Solutions | Industrial Automation & Cable Products" />
+  <meta
+    property="og:description"
+    content="Learn about Suscom Energy Solutions — trusted global provider of automation cables, connectors, encoder cables, CNC cable assemblies and customized solutions."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://suscomenergy.com/about" />
+  <meta property="og:image" content={c1} />
+
+  {/* Twitter Tags */}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Suscom Energy Solutions | Automation Cable Manufacturer" />
+  <meta
+    name="twitter:description"
+    content="Suscom Energy Solutions provides premium automation cables, connectors, and custom cable assemblies worldwide."
+  />
+  <meta name="twitter:image" content={c1} />
+</Helmet>
+
       <div
         className="about-container container py-5"
         style={{ marginTop: "60px" }}

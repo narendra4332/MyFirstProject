@@ -1,15 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { FaArrowRight, FaWhatsapp, FaPhone } from "react-icons/fa";
+import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../Firebase";
 import "./Style/Home.css";
+
+// SEO Helmet
+import { Helmet } from "react-helmet-async";
 
 // Import Components
 import Slideshow from "./Slideshow";
 import About from "./About";
 import ProductSlider from "./ProductSlider";
 import OEMPartners from "../../Components/OEMPartners";
+
 const aboutImages = import.meta.glob("./Images/*.{png,jpg,jpeg}", {
   eager: true,
 });
@@ -34,35 +38,82 @@ function Home({ HomePageCount }) {
   }, []);
 
   return (
-    <div>
-      {/* Slideshow Section */}
-      <Slideshow HomePageCount={HomePageCount} />
+    <>
+      {/* ✅ SEO TAGS */}
+      <Helmet>
+        <title>Home | Suscom Energy Solutions</title>
 
-      {/* About & Why Different Section */}
-      <About navigate={navigate} />
+        <meta
+          name="description"
+          content="SUSCOM GROUP provides premium industrial automation cables, connectors, and customized cable assemblies with global delivery and advanced engineering solutions."
+        />
 
-      {/* Product Slider */}
-      <ProductSlider products={products} />
+        <meta
+          name="keywords"
+          content="Servo Ready Cables, industrial automation, cables, connectors, OEM cables, industrial connectors, Susom Energy Solutions"
+        />
 
-      <OEMPartners
-        className="Home-Border"
-        images={aboutImageList}
-        title=""
-        speed={10}
-      />
+        <link rel="canonical" href="https://suscomenergy.com/" />
 
-      {/* WhatsApp Button */}
-      <div className="text-center mt-4">
-        <a
-          href={`https://wa.me/${whatsappNumber}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-success btn-lg whatsapp-button"
-        >
-          Chat on WhatsApp <FaWhatsapp />
-        </a>
+        {/* OG Tags */}
+        <meta
+          property="og:title"
+          content="SUSCOM ENERGY SOLUTIONS | Industrial Automation & Cable Solutions"
+        />
+
+        <meta
+          property="og:description"
+          content="High-quality automation connectors, cables, assemblies, and customized engineering solutions."
+        />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://suscomenergy.com/" />
+        <meta property="og:image" content={aboutImageList[0] || ""} />
+
+        {/* Twitter Cards */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Suscom Energy Solutions | Industrial Automation Products"
+        />
+        <meta
+          name="twitter:description"
+          content="Explore premium automation cables and connectors with global delivery."
+        />
+        <meta name="twitter:image" content={aboutImageList[0] || ""} />
+      </Helmet>
+
+      <div>
+        {/* Slideshow Section */}
+        <Slideshow HomePageCount={HomePageCount} />
+
+        {/* About Section */}
+        <About navigate={navigate} />
+
+        {/* Product Slider */}
+        <ProductSlider products={products} />
+
+        {/* OEM Partners */}
+        <OEMPartners
+          className="Home-Border"
+          images={aboutImageList}
+          title=""
+          speed={10}
+        />
+
+        {/* WhatsApp Button */}
+        <div className="text-center mt-4">
+          <a
+            href={`https://wa.me/${whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-success btn-lg whatsapp-button"
+          >
+            Chat on WhatsApp <FaWhatsapp />
+          </a>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

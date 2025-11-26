@@ -182,4 +182,13 @@ body {
   .sidebar h3 {
     font-size: 1rem;
   }
+  .product-list {
+  background: none;
+  text-align: center;
+  box-shadow: none;
+}
+  .product-list h1{
+  text-align: center !important;
+}
+
 }

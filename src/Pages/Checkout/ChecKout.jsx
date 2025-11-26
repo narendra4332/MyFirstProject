@@ -1,28 +1,51 @@
 import React, { useState } from "react";
 import { doc, setDoc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "../../Firebase";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import "./Checkout.css";
 
 function Checkout({ cart, setCart }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
-  const [notes, setNotes] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    notes: "",
+    agree: false,
+  });
+
+  const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  const handleCheckout = async () => {
-    // 🚀 **Alert-based Confirmation**
-    const isConfirmed = window.confirm(
-      "Are you sure you want to submit this inquiry?\n\nOnce submitted, our team will review your request and get back to you."
-    );
+  const handleChange = (field, value) => {
+    setForm({ ...form, [field]: value });
+  };
 
-    if (!isConfirmed) return; // User ne cancel kiya toh function stop ho jayega
+  // Validate Form
+  const validateForm = () => {
+    let newErrors = {};
+
+    if (!form.name.trim()) newErrors.name = "Full name is required";
+    if (!form.email.trim()) newErrors.email = "Email is required";
+    if (!form.phone.trim()) newErrors.phone = "Phone number is required";
+    if (!form.address.trim()) newErrors.address = "Address is required";
+
+    if (!form.agree) newErrors.agree = "You must accept Terms & Conditions";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleCheckout = async () => {
+    if (!validateForm()) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
 
     setLoading(true);
+
     try {
       const counterRef = doc(db, "Counters", "OrderCounter");
       const counterSnap = await getDoc(counterRef);
@@ -37,83 +60,120 @@ function Checkout({ cart, setCart }) {
       }
 
       const newOrder = {
-        user: { name, email, phone, address, notes: notes.trim() || "N/A" },
-        orderDetails: { items: cart, createdAt: new Date() },
+        user: {
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          address: form.address,
+          notes: form.notes || "N/A",
+        },
+        orderDetails: {
+          items: cart,
+          createdAt: new Date(),
+        },
       };
 
       await setDoc(doc(db, "Orders", newOrderID.toString()), newOrder);
       await updateDoc(counterRef, { lastOrderID: newOrderID });
 
-      // alert(
-      //   `Thank you, ${name}! Your inquiry has been successfully submitted.`
-      // );
       setCart([]);
-      navigate("/thankyou", { state: { userName: name } });
+      navigate("/thankyou", { state: { userName: form.name } });
     } catch (error) {
-      console.error("Error placing order:", error);
-      alert("Error processing order. Please try again later.");
+      console.error("Order Error:", error);
+      alert("Error processing order. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="main-checkout-box">
-      <h1 className="checkout-title">Submit Your Inquiry</h1>
-      <div className="checkout-container">
-        <form onSubmit={(e) => e.preventDefault()} className="checkout-form">
-          <div className="input-group">
+    <div className="checkout-page">
+      <h1 className="checkout-header">Submit Your Inquiry</h1>
+
+      <div className="checkout-box">
+        <form className="form">
+
+          {/* NAME */}
+          <div className="field">
             <input
               type="text"
-              placeholder="Enter your full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
+              placeholder="Full Name"
+              value={form.name}
+              onChange={(e) => handleChange("name", e.target.value)}
+              className={errors.name ? "input-error" : ""}
             />
+            {errors.name && <p className="error">{errors.name}</p>}
           </div>
-          <div className="input-group">
+
+          {/* EMAIL */}
+          <div className="field">
             <input
               type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
+              placeholder="Email Address"
+              value={form.email}
+              onChange={(e) => handleChange("email", e.target.value)}
+              className={errors.email ? "input-error" : ""}
             />
+            {errors.email && <p className="error">{errors.email}</p>}
           </div>
-          <div className="input-group">
+
+          {/* PHONE */}
+          <div className="field">
             <input
               type="tel"
-              placeholder="Enter your phone number"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              placeholder="Phone Number"
+              value={form.phone}
+              onChange={(e) => handleChange("phone", e.target.value)}
+              className={errors.phone ? "input-error" : ""}
               pattern="[0-9]{10}"
-              required
             />
+            {errors.phone && <p className="error">{errors.phone}</p>}
           </div>
-          <div className="input-group">
+
+          {/* ADDRESS */}
+          <div className="field">
             <input
               type="text"
-              placeholder="Enter your address"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              required
+              placeholder="Full Address"
+              value={form.address}
+              onChange={(e) => handleChange("address", e.target.value)}
+              className={errors.address ? "input-error" : ""}
             />
+            {errors.address && <p className="error">{errors.address}</p>}
           </div>
-          <div className="input-group">
+
+          {/* NOTES */}
+          <div className="field">
             <textarea
-              placeholder="Any special instructions? (Optional)"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
+              placeholder="Notes (Optional)"
+              value={form.notes}
+              onChange={(e) => handleChange("notes", e.target.value)}
+            ></textarea>
           </div>
+
+          {/* TERMS */}
+          <div className="terms">
+            <input
+              type="checkbox"
+              checked={form.agree}
+              onChange={() => handleChange("agree", !form.agree)}
+            />
+            <label>
+              I agree to the{" "}
+              <Link to="/terms" className="terms-link">
+                Terms & Conditions
+              </Link>
+            </label>
+          </div>
+          {errors.agree && <p className="error">{errors.agree}</p>}
 
           <button
             type="button"
-            className="checkout-btn"
+            className="submit-btn"
             onClick={handleCheckout}
             disabled={loading}
           >
-            {loading ? "Processing..." : "Confirm & Submit Inquiry"}
+            {loading ? "Processing..." : "Submit Inquiry"}
           </button>
         </form>
       </div>

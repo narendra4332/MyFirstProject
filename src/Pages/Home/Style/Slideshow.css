@@ -11,8 +11,6 @@
   justify-content: center;
   align-items: center;
   transition: background-image 1s ease-in-out;
-    border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
 }
 
 /* DARK OVERLAY */
@@ -21,9 +19,7 @@
   width: 100%;
   height: 100%;
   background: rgba(10, 10, 10, 0.45);
-  /* backdrop-filter: blur(2px); */
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
+
 }
 
 /* TEXT CONTAINER */
@@ -108,11 +104,11 @@
 /* SMALL MOBILE (very small screens) */
 @media (max-width: 480px) {
   .slideshow-container {
-    height: 58vh;
+    height: 55vh;
   }
-
   .text-style {
-    padding: 10px;
+    padding: 20px;
+    margin-top: 50px;
   }
   .text-style h1 {
   font-size: clamp(1.5rem, 2vw, 2.5rem); /* Auto-scale responsive */

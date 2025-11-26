@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Header.css";
-import SES from "./Images/Ses1.png"
+import SES from "./Images/Ses1.png";
 import {
   FaShoppingCart,
   FaUserShield,
@@ -10,6 +10,7 @@ import {
   FaBoxOpen,
   FaPhoneAlt,
   FaComments,
+  FaImage,
 } from "react-icons/fa";
 
 export default function Header({ cart, handleLogout, userRole }) {
@@ -28,9 +29,10 @@ export default function Header({ cart, handleLogout, userRole }) {
   return (
     <nav className="navbar navbar-expand-lg bg-light  py-2 fixed-top shadow-sm">
       <div className="container-fluid">
-
         <Link className="navbar-brand" to="/" onClick={closeMenu}>
-          <span className="brand-name"><img src={SES} alt="" /></span>
+          <span className="brand-name">
+            <img src={SES} alt="" />
+          </span>
         </Link>
 
         <button
@@ -42,9 +44,11 @@ export default function Header({ cart, handleLogout, userRole }) {
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        <div className="collapse navbar-collapse justify-content-center" id="navbarNav">
+        <div
+          className="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
           <ul className="navbar-nav mx-auto">
-
             <li className="nav-item px-3">
               <Link className={activeLink("/")} to="/" onClick={closeMenu}>
                 <FaHome className="me-1" /> Home
@@ -52,37 +56,65 @@ export default function Header({ cart, handleLogout, userRole }) {
             </li>
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/About")} to="/About" onClick={closeMenu}>
+              <Link
+                className={activeLink("/About")}
+                to="/About"
+                onClick={closeMenu}
+              >
                 <FaInfoCircle className="me-1" /> About
               </Link>
             </li>
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/Product")} to="/Product" onClick={closeMenu}>
+              <Link
+                className={activeLink("/Product")}
+                to="/Product"
+                onClick={closeMenu}
+              >
                 <FaBoxOpen className="me-1" /> Products
               </Link>
             </li>
 
             {userRole === "admin" && (
               <li className="nav-item px-3">
-                <Link className={activeLink("/Orders")} to="/Orders" onClick={closeMenu}>
-                  <FaComments className="me-1" /> Inquiries
+                <Link
+                  className={activeLink("/Orders")}
+                  to="/Orders"
+                  onClick={closeMenu}
+                >
+                  <FaComments className="me-1" /> Enquiries
                 </Link>
               </li>
             )}
 
             <li className="nav-item px-3">
-              <Link className={activeLink("/Contact")} to="/Contact" onClick={closeMenu}>
+              <Link
+                className={activeLink("/Contact")}
+                to="/Contact"
+                onClick={closeMenu}
+              >
                 <FaPhoneAlt className="me-1" /> Contact Us
+              </Link>
+            </li>
+            <li className="nav-item px-3">
+              <Link
+                className={activeLink("/Gallery")}
+                to="/Gallery"
+                onClick={closeMenu}
+              >
+                <FaImage className="me-1" /> Gallery
               </Link>
             </li>
           </ul>
 
           <div className="d-flex align-items-center">
-
-            <Link className="btn btn-sm cart-btn me-2" to="/Cart" onClick={closeMenu}>
+            <Link
+              className="btn btn-sm cart-btn me-2"
+              to="/Cart"
+              onClick={closeMenu}
+            >
               <FaShoppingCart className="me-1" />
-              Inquiry Cart ({cart.length})
+              Enquiry Cart ({cart.length})
             </Link>
 
             {userRole === "admin" && (
@@ -93,7 +125,7 @@ export default function Header({ cart, handleLogout, userRole }) {
                   closeMenu();
                 }}
               >
-                <FaUserShield className="me-1"/> Logout
+                <FaUserShield className="me-1" /> Logout
               </button>
             )}
           </div>

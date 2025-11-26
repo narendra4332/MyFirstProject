@@ -14,6 +14,7 @@ import ProductForm from "./ProductForm";
 import Sidebar from "./Sidebar";
 import "./Style/Product.css";
 import "./Style/common.css";
+import { Helmet } from "react-helmet-async";
 
 function Product({ addToCart }) {
   const [products, setProducts] = useState([]);
@@ -164,58 +165,99 @@ function Product({ addToCart }) {
   );
 
   return (
-    <div className="my-5 container1">
-      <div className="product-container">
-        
-        {/* ⭐ Sidebar with scroll */}
-        <Sidebar setSelectedCategory={handleCategoryChange} />
+    <>
+      <Helmet>
+        <title>
+          Products | Suscom Energy Solutions | Industrial Cables & Connectors
+        </title>
 
-        <div className="product-list" ref={productRef}>
-          <h1 className="text-center fw-bold">
-            <i className="bi bi-cart-check me-2"></i>Products
-            <i className="bi bi-check-circle ms-2"></i>
-          </h1>
+        <meta
+          name="description"
+          content="Explore Suscom Energy Solutions' complete range of industrial automation cables, connectors, encoder cables, power cables, CNC interface cables, and custom cable assemblies."
+        />
 
-          <div className="search-sort-container">
-            <input
-              type="text"
-              className="form-control search-bar"
-              placeholder="🔍 Search products..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+        <meta
+          name="keywords"
+          content="industrial cables, automation connectors, encoder cables, CNC cables, power cables, industrial cable assemblies, Suscom Energy Solutions products"
+        />
+
+        <link rel="canonical" href="https://suscomenergy.com/products" />
+
+        {/* ⭐ OG Tags (Facebook, LinkedIn, WhatsApp Sharing) */}
+        <meta
+          property="og:title"
+          content="Suscom Products | Industrial Automation Cables & Connectors"
+        />
+        <meta
+          property="og:description"
+          content="Browse our high–quality automation cables, connectors, encoder cables, CNC cable assemblies and global industrial solutions."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://suscomenergy.com/products" />
+        <meta property="og:image" content="/logo192.png" />
+
+        {/* ⭐ Twitter SEO */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Suscom Energy Solutions Products" />
+        <meta
+          name="twitter:description"
+          content="Premium industrial automation cables, connectors, and customized cable assemblies."
+        />
+        <meta name="twitter:image" content="/logo192.png" />
+      </Helmet>
+
+      <div className="my-5 container1">
+        <div className="product-container">
+          {/* ⭐ Sidebar with scroll */}
+          <Sidebar setSelectedCategory={handleCategoryChange} />
+
+          <div className="product-list" ref={productRef}>
+            <h1 className="text-center fw-bold">
+              <i className="bi bi-cart-check me-2"></i>Products
+              <i className="bi bi-check-circle ms-2"></i>
+            </h1>
+
+            <div className="search-sort-container">
+              <input
+                type="text"
+                className="form-control search-bar"
+                placeholder="🔍 Search products..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <button className="sort-btn" onClick={toggleSortOrder}>
+                {sortOrder === "asc" ? "Sort A-Z ⬆️" : "Sort Z-A ⬇️"}
+              </button>
+            </div>
+
+            {role === "admin" && (
+              <ProductForm
+                newProduct={newProduct}
+                setNewProduct={setNewProduct}
+                handleAddProduct={handleAddProduct}
+              />
+            )}
+
+            <ProductList
+              products={currentProducts}
+              role={role}
+              addToCart={addToCart}
+              handleDeleteProduct={handleDeleteProduct}
+              setEditingProduct={setEditingProduct}
+              editingProduct={editingProduct}
+              handleEditProduct={handleEditProduct}
             />
-            <button className="sort-btn" onClick={toggleSortOrder}>
-              {sortOrder === "asc" ? "Sort A-Z ⬆️" : "Sort Z-A ⬇️"}
-            </button>
+
+            <Pagination
+              productsPerPage={productsPerPage}
+              totalProducts={filteredProducts.length}
+              paginate={paginate}
+              currentPage={currentPage}
+            />
           </div>
-
-          {role === "admin" && (
-            <ProductForm
-              newProduct={newProduct}
-              setNewProduct={setNewProduct}
-              handleAddProduct={handleAddProduct}
-            />
-          )}
-
-          <ProductList
-            products={currentProducts}
-            role={role}
-            addToCart={addToCart}
-            handleDeleteProduct={handleDeleteProduct}
-            setEditingProduct={setEditingProduct}
-            editingProduct={editingProduct}
-            handleEditProduct={handleEditProduct}
-          />
-
-          <Pagination
-            productsPerPage={productsPerPage}
-            totalProducts={filteredProducts.length}
-            paginate={paginate}
-            currentPage={currentPage}
-          />
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
