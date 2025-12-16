@@ -21,7 +21,7 @@ const aboutImageList = Object.values(aboutImages).map((m) => m.default);
 
 function Home({ HomePageCount }) {
   const navigate = useNavigate();
-  const whatsappNumber = "6264213443";
+  const whatsappNumber = "7697451009";
   const [products, setProducts] = useState([]);
 
   // Firestore se products fetch karna
@@ -41,11 +41,11 @@ function Home({ HomePageCount }) {
     <>
       {/* ✅ SEO TAGS */}
       <Helmet>
-        <title>Home | Suscom Energy Solutions</title>
+        <title>Suscom Energy Solutions | Servo Ready Cables & Industrial Automation Cable Manufacturer</title>
 
         <meta
           name="description"
-          content="SUSCOM GROUP provides premium industrial automation cables, connectors, and customized cable assemblies with global delivery and advanced engineering solutions."
+          content="Suscom Energy Solutions is a trusted manufacturer of Servo Ready Cables, Encoder Cables, Drag Chain Cables, CNC Machine Cables, and Industrial Automation Wiring Solutions. High-flex, durable, and designed for robotics & machinery. PAN India supply."
         />
 
         <meta

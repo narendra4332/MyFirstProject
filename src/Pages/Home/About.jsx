@@ -1,6 +1,6 @@
 import React from "react";
-import { FaPhone } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { FaArrowRight, FaPhone } from "react-icons/fa";
+import {Link, useNavigate } from "react-router-dom";
 
 import img2 from "./Images1/Vision.png";
 import Slide1 from "./Images1/S1.png";
@@ -24,21 +24,26 @@ function About() {
 
   return (
     <div className="container py-5 about-page">
-
       {/* Heading Section */}
       <div className="text-center mb-5">
         <h1 className="main-heading">
-          About <span>SUSCOM GROUP</span>
+          About{" "}
+          <span>
+            Us <Link to="/About" className="text-decoration-none ms-1">
+  <FaArrowRight className="ms-1 text-primary fw-bold" />
+</Link>
+
+          </span>
+          
         </h1>
         <p className="sub-text mx-auto">
-          We are pioneers in manufacturing, distributing, and importing
-          high-quality connectors, cable assemblies, and data-signal converters.
+          We provide premium industrial automation cables, connectors, and
+          wiring solutions engineered for reliable and long-lasting performance.
         </p>
       </div>
 
       {/* About Row */}
       <div className="row align-items-center g-5 about-section">
-        
         <div className="col-md-5 text-center">
           <Swiper
             modules={[Pagination, Autoplay]}
@@ -59,17 +64,16 @@ function About() {
           <h3 className="section-title">Reliable & Advanced Solutions</h3>
           <p className="section-text">
             From industrial automation to advanced connectivity solutions, we
-            deliver premium components with global express delivery.
-            Engineered with precision and tested for durability, our solutions
-            offer consistent performance and long-term reliability—making us a
-            trusted partner for industries worldwide.
+            deliver premium components with global express delivery. Engineered
+            with precision and tested for durability, our solutions offer
+            consistent performance and long-term reliability—making us a trusted
+            partner for industries worldwide.
           </p>
         </div>
       </div>
 
       {/* Vision Row */}
       <div className="row align-items-center g-5 mt-3 flex-column-reverse flex-md-row vision-section">
-        
         <div className="col-md-7">
           <h3 className="section-title">Our Vision</h3>
           <p className="section-text">
@@ -100,11 +104,11 @@ function About() {
         </p>
 
         <div className="row mt-4 g-4">
-          
           <div className="col-md-4">
             <div className="why-card">
               <h4>
-                <i className="bi bi-check-circle-fill me-2"></i> Certified Excellence
+                <i className="bi bi-check-circle-fill me-2"></i> Certified
+                Excellence
               </h4>
               <p>ISO 9001-2015 and CE certified quality systems.</p>
             </div>
@@ -129,10 +133,8 @@ function About() {
               <p>Premium support & guaranteed high-quality products.</p>
             </div>
           </div>
-
         </div>
       </div>
-
     </div>
   );
 }

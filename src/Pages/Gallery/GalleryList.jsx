@@ -13,7 +13,7 @@ function GalleryList({ images, userRole, handleDelete }) {
   const currentImages = images.slice(indexOfFirstImage, indexOfLastImage);
 
   // ⭐ Handle Pagination Change
-  const paginate = (pageNumber) => setCurrentPage(pageNumber);
+  const paginate = (pageNumber) => setCurrentPage(pageNumber); window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
     <>

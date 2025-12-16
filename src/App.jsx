@@ -67,8 +67,8 @@ const addToCart = (product) => {
       <Routes>
         <Route path="/" element={<ProductCard />} />
         <Route path="/about" element={<About />} />
-        <Route path="/Product" element={<Product addToCart={addToCart} />} />
-        <Route path="/Contact" element={<Contact />} />
+        <Route path="/product" element={<Product addToCart={addToCart} />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/cart" element={<Cart cart={cart} setCart={setCart} />} />
         <Route
           path="/checkout"
@@ -78,7 +78,8 @@ const addToCart = (product) => {
 
         <Route path="/admin" element={<Auth />} />
         <Route path="/terms" element={<TermsAndConditions />} />
-        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/gallery" element={<Gallery/>} />
+
 
         {adminRole === "admin" && <Route path="/Orders" element={<Orders />} />}
       </Routes>

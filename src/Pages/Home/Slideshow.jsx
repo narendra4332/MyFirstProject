@@ -23,19 +23,20 @@ function Slideshow({ HomePageCount }) {
       <div className="overlay"></div>
 
       {/* 🔥 FIXED TEXT AREA — SAME EVERY TIME */}
-      <div className="text-style fade-in">
-        <h1>Industrial Automation Products</h1>
-        <p>
-          High-quality cables, connectors, and automation components designed for
-          reliable industrial performance.
-        </p>
+    <div className="text-style fade-in">
+  <h1>High-Performance Industrial & Automation Cables</h1>
+  <p>
+    Premium servo ready cables, CNC machine cables, drag-chain cables, and robotics wiring solutions engineered for
+      durability, flexibility and continuous-motion reliability. PAN-India supply & custom cable assemblies.
+  </p>
 
-        <Link to="/Product">
-          <button className="slide-button">
-            Explore Products <FaArrowRight />
-          </button>
-        </Link>
-      </div>
+  <Link to="/Product">
+    <button className="slide-button">
+      Explore Products <FaArrowRight />
+    </button>
+  </Link>
+</div>
+
     </div>
   );
 }

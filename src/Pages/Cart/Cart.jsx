@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import "./Cart.css"; // Importing CSS file
 import { Helmet } from "react-helmet-async";
 
-function Cart({ cart, setCart }) {
+function cart({ cart, setCart }) {
   const navigate = useNavigate();
 
   // Function to Delete an Item
@@ -89,4 +89,4 @@ function Cart({ cart, setCart }) {
   );
 }
 
-export default Cart;
+export default cart;

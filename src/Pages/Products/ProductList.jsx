@@ -9,9 +9,10 @@ function ProductList({
   setEditingProduct,
   editingProduct,
   handleEditProduct,
+  addedProducts,
+  setAddedProducts,
 }) {
   const [fullscreenImage, setFullscreenImage] = useState(null);
-  const [addedProducts, setAddedProducts] = useState([]); // 🔥 Added
 
   return (
     <div className="product-list-container">
@@ -19,7 +20,6 @@ function ProductList({
         <div className="product-grid">
           {products.map((product) => (
             <div key={product.id} className="product-card">
-              
               <img
                 src={product.ImageURL}
                 alt={product.Name}
@@ -30,30 +30,31 @@ function ProductList({
 
               <h3 className="product-name">{product.Name}</h3>
 
-              {/* 🔥 USER MODE */}
+              {/* USER MODE */}
               {role !== "admin" ? (
                 <button
-  type="button"
-  className={`btn1 btn-add ${
-    addedProducts.includes(product.id) ? "added" : ""
-  }`}
-  onClick={(e) => {
-    e.preventDefault();
-    e.stopPropagation();
+                  type="button"
+                  className={`btn btn-add ${
+                    addedProducts.includes(product.id) ? "added" : ""
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
 
-    addToCart(product);
+                    addToCart(product);
 
-    setAddedProducts((prev) =>
-      prev.includes(product.id) ? prev : [...prev, product.id]
-    );
-  }}
-  disabled={addedProducts.includes(product.id)}
->
-  {addedProducts.includes(product.id) ? "Added ✓" : "Add to Cart"}
-</button>
-
+                    setAddedProducts((prev) =>
+                      prev.includes(product.id) ? prev : [...prev, product.id]
+                    );
+                  }}
+                  disabled={addedProducts.includes(product.id)}
+                >
+                  {addedProducts.includes(product.id)
+                    ? "Added ✓"
+                    : "Add to Cart"}
+                </button>
               ) : (
-                /* 🔥 ADMIN MODE */
+                /* ADMIN MODE */
                 <div className="admin-controls">
                   <button
                     className="btn btn-success"

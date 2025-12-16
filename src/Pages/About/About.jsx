@@ -31,11 +31,11 @@ export default function About() {
   return (
     <>
     <Helmet>
-  <title>About Us | Suscom Energy Solutions | Industrial Automation & Cable Assemblies</title>
+  <title>About Suscom Energy Solutions | Leading India’s Industrial Cable Manufacturer</title>
 
   <meta
     name="description"
-    content="Suscom Energy Solutions is a leading manufacturer and distributor of industrial connectors, customized cable assemblies, encoder cables, CNC cables, power cables, and automation solutions with global delivery."
+    content="Suscom Energy Solutions manufactures high-performance industrial and automation cables. We specialize in servo cables, CNC wiring, robotics cables and custom cable assemblies engineered for durability."
   />
 
   <meta

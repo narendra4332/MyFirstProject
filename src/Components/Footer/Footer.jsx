@@ -18,13 +18,28 @@ const Footer = () => {
             </p>
             {/* Social Icons */}
             <div className="d-flex justify-content-md-start">
-              <a href="#" className="footer-icon">
+              <a
+                href="https://www.facebook.com/profile.php?id=61580005554897"
+                className="footer-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <i className="bi bi-facebook"></i>
               </a>
-              <a href="#" className="footer-icon">
-                <i className="bi bi-linkedin"></i>
+              <a
+                href="https://www.instagram.com/suscom__energy__solutions/"
+                className="footer-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="bi bi-instagram"></i>
               </a>
-              <a href="#" className="footer-icon">
+              <a
+                href="https://x.com/EnergySusc9431"
+                className="footer-icon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <i className="bi bi-twitter"></i>
               </a>
             </div>

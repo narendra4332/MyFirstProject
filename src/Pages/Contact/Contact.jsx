@@ -61,12 +61,12 @@ export default function Contact() {
     <div className="contact-container">
       <Helmet>
         <title>
-          Contact Us | Suscom Energy Solutions | Offices in Bhopal & Indore
+         Contact Suscom Energy Solutions | Servo Cable Supplier India
         </title>
 
         <meta
           name="description"
-          content="Contact Suscom Energy Solutions for industrial automation cables, connectors, CNC cables, engineering support, dispatch, marketing, and finance. Offices located in Bhopal and Indore."
+          content="Contact Suscom Energy Solutions for servo ready cables, drag chain cables and custom industrial wiring solutions. Request catalogue or get a quote now."
         />
 
         <meta

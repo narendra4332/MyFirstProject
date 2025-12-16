@@ -35,7 +35,7 @@
 
 /* TITLE */
 .text-style h1 {
-  font-size: clamp(2rem, 4vw, 3.5rem); /* Auto-scale responsive */
+  font-size: clamp(1.5rem, 3vw, 2.5rem); /* Auto-scale responsive */
   font-weight: 700;
   margin-bottom: 10px;
   letter-spacing: 1px;
@@ -43,7 +43,7 @@
 
 /* DESCRIPTION */
 .text-style p {
-  font-size: clamp(1rem, 2vw, 1.4rem); /* Auto-scale responsive */
+  font-size: clamp(1rem, 2vw, 1.2rem); /* Auto-scale responsive */
   margin-bottom: 25px;
   opacity: 0.95;
   line-height: 1.5;
@@ -111,11 +111,16 @@
     margin-top: 50px;
   }
   .text-style h1 {
-  font-size: clamp(1.5rem, 2vw, 2.5rem); /* Auto-scale responsive */
+  font-size: clamp(1.2rem, 2vw, 2rem); /* Auto-scale responsive */
   font-weight: 700;
   margin-bottom: 10px;
   letter-spacing: 1px;
 }
+.text-style p {
+  font-size: clamp(0.9rem, 2vw, 1.2rem); /* Auto-scale responsive */
+
+}
+
 
   .slide-button {
     padding: 8px 18px;

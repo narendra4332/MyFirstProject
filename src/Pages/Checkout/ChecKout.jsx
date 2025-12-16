@@ -4,7 +4,7 @@ import { db } from "../../Firebase";
 import { useNavigate, Link } from "react-router-dom";
 import "./Checkout.css";
 
-function Checkout({ cart, setCart }) {
+function checkout({ cart, setCart }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -38,53 +38,82 @@ function Checkout({ cart, setCart }) {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleCheckout = async () => {
-    if (!validateForm()) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      return;
+const handleCheckout = async () => {
+  if (!validateForm()) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    const counterRef = doc(db, "Counters", "OrderCounter");
+    const counterSnap = await getDoc(counterRef);
+    let newOrderID;
+
+    if (counterSnap.exists()) {
+      const lastOrderID = counterSnap.data().lastOrderID || 100;
+      newOrderID = lastOrderID + 1;
+    } else {
+      await setDoc(counterRef, { lastOrderID: 100 });
+      newOrderID = 101;
     }
 
-    setLoading(true);
+    const newOrder = {
+      user: {
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        address: form.address,
+        notes: form.notes || "N/A",
+      },
+      orderDetails: {
+        items: cart,
+        createdAt: new Date(),
+      },
+    };
 
-    try {
-      const counterRef = doc(db, "Counters", "OrderCounter");
-      const counterSnap = await getDoc(counterRef);
-      let newOrderID;
+    // 1️⃣ SAVE ORDER IN FIRESTORE
+    await setDoc(doc(db, "Orders", newOrderID.toString()), newOrder);
+    await updateDoc(counterRef, { lastOrderID: newOrderID });
 
-      if (counterSnap.exists()) {
-        const lastOrderID = counterSnap.data().lastOrderID || 100;
-        newOrderID = lastOrderID + 1;
-      } else {
-        await setDoc(counterRef, { lastOrderID: 100 });
-        newOrderID = 101;
-      }
+    // 2️⃣ SEND EMAIL USING Web3Forms
+    const formData = new FormData();
+    formData.append("access_key", "8a0d68fa-3adb-4763-aaf0-4bd88e082e04");
 
-      const newOrder = {
-        user: {
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          address: form.address,
-          notes: form.notes || "N/A",
-        },
-        orderDetails: {
-          items: cart,
-          createdAt: new Date(),
-        },
-      };
+    formData.append("subject", "New Inquiry Received");
+    formData.append(
+      "message",
+      `
+New Inquiry Details:
 
-      await setDoc(doc(db, "Orders", newOrderID.toString()), newOrder);
-      await updateDoc(counterRef, { lastOrderID: newOrderID });
+Name: ${form.name}
+Email: ${form.email}
+Phone: ${form.phone}
+Address: ${form.address}
+Notes: ${form.notes}
 
-      setCart([]);
-      navigate("/thankyou", { state: { userName: form.name } });
-    } catch (error) {
-      console.error("Order Error:", error);
-      alert("Error processing order. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
+Items Ordered:
+${cart.map((item) => `• ${item.Name}`).join("\n")}
+      `
+    );
+
+    await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData,
+    });
+
+    // 3️⃣ CLEAR CART + REDIRECT
+    setCart([]);
+    navigate("/thankyou", { state: { userName: form.name } });
+
+  } catch (error) {
+    console.error("Order Error:", error);
+    alert("Error processing order. Please try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="checkout-page">
@@ -181,4 +210,4 @@ function Checkout({ cart, setCart }) {
   );
 }
 
-export default Checkout;
+export default checkout;

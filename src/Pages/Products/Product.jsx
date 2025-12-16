@@ -8,7 +8,7 @@ import {
   doc,
 } from "firebase/firestore";
 import { auth, db } from "../../Firebase";
-import Pagination from "../Products/Pagination";
+import Pagination from "./Pagination";
 import ProductList from "./ProductList";
 import ProductForm from "./ProductForm";
 import Sidebar from "./Sidebar";
@@ -28,35 +28,37 @@ function Product({ addToCart }) {
     ImageFile: null,
     ImageURL: "",
   });
+
+  // ⭐ store added to cart products
+  const [addedProducts, setAddedProducts] = useState([]);
+
   const [editingProduct, setEditingProduct] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("asc");
+
   const productsPerPage = 6;
 
-  // ⭐ Product section reference
   const productRef = useRef(null);
 
-  // ⭐ Scroll to product list
   const scrollToProducts = () => {
     if (productRef.current) {
       productRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  // ⭐ Category change + Scroll
   const handleCategoryChange = (cat) => {
     setSelectedCategory(cat);
     setCurrentPage(1);
     scrollToProducts();
   };
 
-  // ⭐ Pagination change + Scroll
   const paginate = (pageNumber) => {
     setCurrentPage(pageNumber);
     scrollToProducts();
   };
 
+  // ⭐ fetch user role
   useEffect(() => {
     const fetchUserRole = async () => {
       if (auth.currentUser) {
@@ -72,6 +74,7 @@ function Product({ addToCart }) {
     fetchUserRole();
   }, []);
 
+  // ⭐ fetch products
   useEffect(() => {
     const fetchProducts = async () => {
       const productRef = collection(db, "Products");
@@ -80,12 +83,14 @@ function Product({ addToCart }) {
         id: doc.id,
         ...doc.data(),
       }));
+
       setProducts(productsData);
       setFilteredProducts(productsData);
     };
     fetchProducts();
   }, []);
 
+  // ⭐ filter by category
   useEffect(() => {
     if (selectedCategory) {
       setFilteredProducts(
@@ -104,7 +109,9 @@ function Product({ addToCart }) {
         Category: newProduct.Category,
         ImageURL: newProduct.ImageURL,
       });
+
       setProducts([...products, { id: docRef.id, ...newProduct }]);
+
       setNewProduct({ Name: "", Category: "", ImageFile: null, ImageURL: "" });
     } catch (error) {
       console.error("Error adding product:", error);
@@ -113,102 +120,68 @@ function Product({ addToCart }) {
 
   const handleEditProduct = async () => {
     if (!editingProduct || role !== "admin") return;
+
     const productRef = doc(db, "Products", editingProduct.id);
     await updateDoc(productRef, editingProduct);
+
     setProducts(
       products.map((p) =>
         p.id === editingProduct.id ? { ...editingProduct } : p
       )
     );
+
     setEditingProduct(null);
   };
 
   const handleDeleteProduct = async (id) => {
     if (role !== "admin") return;
+
     await deleteDoc(doc(db, "Products", id));
+
     setProducts(products.filter((product) => product.id !== id));
   };
 
+  // ⭐ search + sort
   useEffect(() => {
-    let tempProducts = products;
+    let temp = [...products];
 
     if (selectedCategory) {
-      tempProducts = tempProducts.filter(
-        (product) => product.Category === selectedCategory
-      );
+      temp = temp.filter((p) => p.Category === selectedCategory);
     }
 
     if (searchTerm) {
-      tempProducts = tempProducts.filter((product) =>
-        product.Name.toLowerCase().includes(searchTerm.toLowerCase())
+      temp = temp.filter((p) =>
+        p.Name.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
-    tempProducts.sort((a, b) =>
+    temp.sort((a, b) =>
       sortOrder === "asc"
         ? a.Name.localeCompare(b.Name)
         : b.Name.localeCompare(a.Name)
     );
 
-    setFilteredProducts(tempProducts);
+    setFilteredProducts(temp);
   }, [selectedCategory, searchTerm, sortOrder, products]);
 
   const toggleSortOrder = () => {
     setSortOrder(sortOrder === "asc" ? "desc" : "asc");
   };
 
-  const indexOfLastProduct = currentPage * productsPerPage;
-  const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
-  const currentProducts = filteredProducts.slice(
-    indexOfFirstProduct,
-    indexOfLastProduct
-  );
+  // ⭐ pagination logic
+  const indexOfLast = currentPage * productsPerPage;
+  const indexOfFirst = indexOfLast - productsPerPage;
+  const currentProducts = filteredProducts.slice(indexOfFirst, indexOfLast);
 
   return (
     <>
       <Helmet>
-        <title>
-          Products | Suscom Energy Solutions | Industrial Cables & Connectors
-        </title>
-
-        <meta
-          name="description"
-          content="Explore Suscom Energy Solutions' complete range of industrial automation cables, connectors, encoder cables, power cables, CNC interface cables, and custom cable assemblies."
-        />
-
-        <meta
-          name="keywords"
-          content="industrial cables, automation connectors, encoder cables, CNC cables, power cables, industrial cable assemblies, Suscom Energy Solutions products"
-        />
-
-        <link rel="canonical" href="https://suscomenergy.com/products" />
-
-        {/* ⭐ OG Tags (Facebook, LinkedIn, WhatsApp Sharing) */}
-        <meta
-          property="og:title"
-          content="Suscom Products | Industrial Automation Cables & Connectors"
-        />
-        <meta
-          property="og:description"
-          content="Browse our high–quality automation cables, connectors, encoder cables, CNC cable assemblies and global industrial solutions."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://suscomenergy.com/products" />
-        <meta property="og:image" content="/logo192.png" />
-
-        {/* ⭐ Twitter SEO */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Suscom Energy Solutions Products" />
-        <meta
-          name="twitter:description"
-          content="Premium industrial automation cables, connectors, and customized cable assemblies."
-        />
-        <meta name="twitter:image" content="/logo192.png" />
+        <title>High-Flex Servo Ready Cables | Drag Chain, Encoder & CNC Automation</title>
       </Helmet>
 
       <div className="my-5 container1">
         <div className="product-container">
-          {/* ⭐ Sidebar with scroll */}
+          
           <Sidebar setSelectedCategory={handleCategoryChange} />
 
           <div className="product-list" ref={productRef}>
@@ -225,6 +198,7 @@ function Product({ addToCart }) {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
+
               <button className="sort-btn" onClick={toggleSortOrder}>
                 {sortOrder === "asc" ? "Sort A-Z ⬆️" : "Sort Z-A ⬇️"}
               </button>
@@ -238,6 +212,7 @@ function Product({ addToCart }) {
               />
             )}
 
+            {/* ⭐ FIXED — NO 'key' USED HERE */}
             <ProductList
               products={currentProducts}
               role={role}
@@ -246,6 +221,8 @@ function Product({ addToCart }) {
               setEditingProduct={setEditingProduct}
               editingProduct={editingProduct}
               handleEditProduct={handleEditProduct}
+              addedProducts={addedProducts}
+              setAddedProducts={setAddedProducts}
             />
 
             <Pagination

@@ -58,7 +58,7 @@ export default function Header({ cart, handleLogout, userRole }) {
             <li className="nav-item px-3">
               <Link
                 className={activeLink("/About")}
-                to="/About"
+                to="/about"
                 onClick={closeMenu}
               >
                 <FaInfoCircle className="me-1" /> About
@@ -68,7 +68,7 @@ export default function Header({ cart, handleLogout, userRole }) {
             <li className="nav-item px-3">
               <Link
                 className={activeLink("/Product")}
-                to="/Product"
+                to="/product"
                 onClick={closeMenu}
               >
                 <FaBoxOpen className="me-1" /> Products
@@ -79,30 +79,30 @@ export default function Header({ cart, handleLogout, userRole }) {
               <li className="nav-item px-3">
                 <Link
                   className={activeLink("/Orders")}
-                  to="/Orders"
+                  to="/orders"
                   onClick={closeMenu}
                 >
                   <FaComments className="me-1" /> Enquiries
                 </Link>
               </li>
             )}
+            <li className="nav-item px-3">
+              <Link
+                className={activeLink("/Gallery")}
+                to="/gallery"
+                onClick={closeMenu}
+              >
+                <FaImage className="me-1" /> Gallery
+              </Link>
+            </li>
 
             <li className="nav-item px-3">
               <Link
                 className={activeLink("/Contact")}
-                to="/Contact"
+                to="/contact"
                 onClick={closeMenu}
               >
                 <FaPhoneAlt className="me-1" /> Contact Us
-              </Link>
-            </li>
-            <li className="nav-item px-3">
-              <Link
-                className={activeLink("/Gallery")}
-                to="/Gallery"
-                onClick={closeMenu}
-              >
-                <FaImage className="me-1" /> Gallery
               </Link>
             </li>
           </ul>
@@ -110,7 +110,7 @@ export default function Header({ cart, handleLogout, userRole }) {
           <div className="d-flex align-items-center">
             <Link
               className="btn btn-sm cart-btn me-2"
-              to="/Cart"
+              to="/cart"
               onClick={closeMenu}
             >
               <FaShoppingCart className="me-1" />
@@ -123,6 +123,7 @@ export default function Header({ cart, handleLogout, userRole }) {
                 onClick={() => {
                   handleLogout();
                   closeMenu();
+                  window.location.href = "/";
                 }}
               >
                 <FaUserShield className="me-1" /> Logout
