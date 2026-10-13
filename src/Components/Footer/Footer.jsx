@@ -2,211 +2,214 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./footer.css";
 
+const quickLinks = [
+  { to: "/", label: "Home", icon: "bi-house-door" },
+  { to: "/about", label: "About", icon: "bi-info-circle" },
+  { to: "/product", label: "Products", icon: "bi-box-seam" },
+  { to: "/contact", label: "Contact", icon: "bi-telephone" },
+];
+
+const groupCompanies = [
+  { name: "Suscom Electromechanical", url: "https://suscom.in/home" },
+  { name: "Suscom Agro Foods", url: "https://suscomagro.in" },
+  {
+    name: "Suscom Information Technology",
+    url: "https://suscominfotech.in/",
+  },
+  {
+    name: "Suscom Infra",
+    url: "https://suscomgroup.in/suscom-infrastructure/",
+  },
+  { name: "Suscom Academy", url: "https://suscomgroup.in/suscom-academy/" },
+  {
+    name: "Susmech Enterprises",
+    url: "https://suscomgroup.in/susmech-interprises/",
+  },
+  {
+    name: "Sidesh Info-Tech System",
+    url: "https://suscomgroup.in/sidesh-info-tech-system/",
+  },
+  {
+    name: "Suscom Foundation",
+    url: "https://suscomgroup.in/suscom-foundation/",
+  },
+];
+
+const socialLinks = [
+  {
+    label: "Facebook",
+    icon: "bi-facebook",
+    url: "https://www.facebook.com/profile.php?id=61580005554897",
+  },
+  {
+    label: "Instagram",
+    icon: "bi-instagram",
+    url: "https://www.instagram.com/suscom__energy__solutions/",
+  },
+  { label: "X (Twitter)", icon: "bi-twitter-x", url: "https://x.com/EnergySusc9431" },
+];
+
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="footer bg-dark text-light py-5">
+    <footer className="ft-footer">
+      <style>{`
+        .ft-footer {
+          --pd-accent: #c9631a;
+          --pd-accent-dark: #a54f13;
+          background: #101f30;
+          color: #c9d3dd;
+          padding: 56px 0 28px;
+        }
+        .ft-title {
+          font-size: 0.95rem;
+          font-weight: 700;
+          color: #fff;
+          letter-spacing: 0.02em;
+          margin-bottom: 18px;
+        }
+        .ft-text {
+          font-size: 0.88rem;
+          color: #c9d3dd;
+          line-height: 1.6;
+          margin-bottom: 12px;
+        }
+        .ft-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 0.88rem;
+          color: #c9d3dd;
+          text-decoration: none;
+          padding: 4px 0;
+        }
+        .ft-link:hover {
+          color: var(--pd-accent);
+        }
+        .ft-social {
+          display: flex;
+          gap: 10px;
+          margin-top: 18px;
+        }
+        .ft-social a {
+          width: 36px;
+          height: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          border-radius: 50%;
+          color: #c9d3dd;
+          text-decoration: none;
+        }
+        .ft-social a:hover {
+          border-color: var(--pd-accent);
+          color: var(--pd-accent);
+        }
+        .ft-rule {
+          border-color: rgba(255, 255, 255, 0.12);
+          margin: 40px 0 20px;
+        }
+        .ft-bottom {
+          font-size: 0.82rem;
+          color: #93a2b1;
+          text-align: center;
+          margin: 0;
+        }
+      `}</style>
+
       <div className="container">
-        <div className="row text-md-start">
-          {/* Company Info */}
+        <div className="row">
+          {/* Company info */}
           <div className="col-md-4 mb-4">
-            <h5 className="footer-title">
-              <i className="bi bi-building me-2"></i> SUSCOM ENERGY SOLUTIONS.
-            </h5>
-            <p className="footer-text">
-              Delivering quality electromechanical solutions with innovation and
-              excellence.
+            <h5 className="ft-title">Suscom Energy Solutions</h5>
+            <p className="ft-text">
+              Manufacturer and supplier of servo cables, industrial
+              automation cables and custom wiring solutions across India.
             </p>
-            {/* Social Icons */}
-            <div className="d-flex justify-content-md-start">
-              <a
-                href="https://www.facebook.com/profile.php?id=61580005554897"
-                className="footer-icon"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-facebook"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/suscom__energy__solutions/"
-                className="footer-icon"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-instagram"></i>
-              </a>
-              <a
-                href="https://x.com/EnergySusc9431"
-                className="footer-icon"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i className="bi bi-twitter"></i>
-              </a>
+
+            <div className="ft-social">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                >
+                  <i className={`bi ${social.icon}`}></i>
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Quick links */}
           <div className="col-md-2 mb-4">
-            <h5 className="footer-title">
-              <i className="bi bi-link-45deg me-2"></i> Quick Links
-            </h5>
-            <ul className="list-unstyled">
-              <li>
-                <Link to="/" className="footer-link">
-                  <i className="bi bi-house-door me-2"></i> Home
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/About" className="footer-link">
-                  <i className="bi bi-info-circle me-2"></i> About
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/Product" className="footer-link">
-                  <i className="bi bi-box-seam me-2"></i> Products
-                </Link>
-              </li>
-
-              <li>
-                <Link to="/Contact" className="footer-link">
-                  <i className="bi bi-telephone me-2"></i> Contact
-                </Link>
-              </li>
-
-              {/* Hidden Admin Login */}
-              <li style={{ display: "none" }}>
-                <Link to="/admin" className="footer-link">
-                  <i className="bi bi-shield-lock me-2"></i> Admin Login
-                </Link>
-              </li>
+            <h5 className="ft-title">Quick links</h5>
+            <ul className="list-unstyled mb-0">
+              {quickLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="ft-link">
+                    <i className={`bi ${link.icon}`}></i>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Suscom Group – 9 Companies */}
+          {/* Suscom Group */}
           <div className="col-md-3 mb-4">
-            <h5 className="footer-title">
-              <i className="bi bi-diagram-3 me-2"></i> Suscom Group
-            </h5>
-            <ul className="list-unstyled">
-              <li>
-                <a
-                  href="https://suscom.in/home"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Suscom Electromechnical
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscomagro.in"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Suscom Agro Foods
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscominfotech.in/"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Suscom Information Technology
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscomgroup.in/suscom-infrastructure/"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Suscom Infra
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscomgroup.in/suscom-academy/"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Suscom Academy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscomgroup.in/susmech-interprises/"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Susmech Enterprises
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscomgroup.in/sidesh-info-tech-system/"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Sidesh Info-Tech system
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://suscomgroup.in/suscom-foundation/"
-                  className="footer-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Suscom Foundation
-                </a>
-              </li>
+            <h5 className="ft-title">Suscom Group</h5>
+            <ul className="list-unstyled mb-0">
+              {groupCompanies.map((company) => (
+                <li key={company.name}>
+                  <a
+                    href={company.url}
+                    className="ft-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {company.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Contact info */}
           <div className="col-md-3 mb-4">
-            <h5 className="footer-title">
-              <i className="bi bi-telephone me-2"></i> Contact Us
-            </h5>
+            <h5 className="ft-title">Contact us</h5>
 
-            <p className="footer-text">
-              <i className="bi bi-geo-alt me-2"></i>Registered Office: 122-A,B
-              Near D-Mart, Sagar High Street, Ayodhya Bypass Road, Bhopal,
-              462041
+            <p className="ft-text">
+              Registered office: 122-A, B Near D-Mart, Sagar High Street,
+              Ayodhya Bypass Road, Bhopal, 462041
             </p>
 
-            <p className="footer-text">
-              <i className="bi bi-geo-alt me-2"></i>Regional Office: MSB-II201,
-              Near Chimney, New Siyaganj, Indore (M.P.)
+            <p className="ft-text">
+              Regional office: 201, MS II B 2nd Floor, New Siyaganj, Near
+              Chimney, Indore 452001 (M.P.)
             </p>
 
-            <p className="footer-text">
-              <i className="bi bi-envelope me-2"></i> info@suscomenergy.in
-            </p>
+            <a href="mailto:info@suscomenergy.in" className="ft-link">
+              <i className="bi bi-envelope"></i>
+              info@suscomenergy.in
+            </a>
 
-            <p className="footer-text">
-              <i className="bi bi-phone me-2"></i> +91 769 745 1009
-            </p>
+            <a href="tel:+917697451009" className="ft-link">
+              <i className="bi bi-telephone"></i>
+              +91 769 745 1009
+            </a>
           </div>
         </div>
 
-        <hr className="border-light" />
+        <hr className="ft-rule" />
 
-        <p className="text-center footer-bottom">
-          &copy; 2025 SUSCOM ENERGY SOLUTIONS All Rights Reserved.
+        <p className="ft-bottom">
+          &copy; {year} Suscom Energy Solutions. All rights reserved.
           <br />
-          This site is designed and developed by Suscom Information Technology
-          (SIT)
+          Site designed and developed by Suscom Information Technology (SIT)
         </p>
       </div>
     </footer>

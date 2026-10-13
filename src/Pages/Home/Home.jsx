@@ -1,118 +1,161 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { FaWhatsapp } from "react-icons/fa";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../Firebase";
 import "./Style/Home.css";
 
-// SEO Helmet
+// SEO
 import { Helmet } from "react-helmet-async";
 
-// Import Components
+// Sections (Home page sections)
 import Slideshow from "./Slideshow";
-import About from "./About";
+import HomeAboutSection from "./HomeAboutSection"
 import ProductSlider from "./ProductSlider";
-import OEMPartners from "../../Components/OEMPartners";
+import OEMPartners from "../../Components/OEMPartners/OEMPartners";
 
+// Home page's own images (used only for OG/Twitter share image) — NOT partner logos
 const aboutImages = import.meta.glob("./Images/*.{png,jpg,jpeg}", {
   eager: true,
 });
 const aboutImageList = Object.values(aboutImages).map((m) => m.default);
 
-function Home({ HomePageCount }) {
+// ⭐ OEM Partner logos — SHARED folder, same one used by About.jsx
+// (upload logos only once, here: src/assets/partners/)
+const partnerLogos = import.meta.glob("../../assets/partners/*.{png,jpg,jpeg}", {
+  eager: true,
+});
+const partnerLogoList = Object.values(partnerLogos).map((m) => m.default);
+
+// Include the country code (91) so the wa.me deep link resolves correctly
+const whatsappNumber = "917697451009";
+
+function Home() {
   const navigate = useNavigate();
-  const whatsappNumber = "7697451009";
+
   const [products, setProducts] = useState([]);
 
-  // Firestore se products fetch karna
+  // Fetch products
   useEffect(() => {
     const fetchProducts = async () => {
-      const querySnapshot = await getDocs(collection(db, "Products"));
-      const productsArray = querySnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
-      setProducts(productsArray);
+      try {
+        const querySnapshot = await getDocs(collection(db, "Products"));
+        setProducts(
+          querySnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }))
+        );
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
     };
+
     fetchProducts();
   }, []);
 
   return (
     <>
-      {/* ✅ SEO TAGS */}
+      {/* ================= SEO (HOME PAGE ONLY) ================= */}
       <Helmet>
-        <title>Suscom Energy Solutions | Servo Ready Cables & Industrial Automation Cable Manufacturer</title>
+        <title>
+          Servo Cables, Industrial Automation Cables, Connectors & Cable
+          Assemblies Manufacturer in India | Suscom Energy
+        </title>
 
         <meta
           name="description"
-          content="Suscom Energy Solutions is a trusted manufacturer of Servo Ready Cables, Encoder Cables, Drag Chain Cables, CNC Machine Cables, and Industrial Automation Wiring Solutions. High-flex, durable, and designed for robotics & machinery. PAN India supply."
+          content="Suscom Energy is a leading manufacturer and supplier of Servo Cables, Industrial Automation Cables, Connectors and Cable Assemblies in India. We deliver high-quality automation connectivity solutions for industrial applications."
         />
 
-        <meta
-          name="keywords"
-          content="Servo Ready Cables, industrial automation, cables, connectors, OEM cables, industrial connectors, Susom Energy Solutions"
-        />
-
+        <meta name="author" content="Suscom Energy Solutions" />
+        <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://suscomenergy.com/" />
 
-        {/* OG Tags */}
+        <meta property="og:type" content="website" />
         <meta
           property="og:title"
-          content="SUSCOM ENERGY SOLUTIONS | Industrial Automation & Cable Solutions"
+          content="Servo Cables, Industrial Automation Cables & Connectors Manufacturer | Suscom Energy"
         />
-
         <meta
           property="og:description"
-          content="High-quality automation connectors, cables, assemblies, and customized engineering solutions."
+          content="Premium Servo Cables, Industrial Automation Cables, Connectors and Cable Assemblies engineered for CNC machines, robotics and industrial automation applications."
         />
-
-        <meta property="og:type" content="website" />
         <meta property="og:url" content="https://suscomenergy.com/" />
         <meta property="og:image" content={aboutImageList[0] || ""} />
 
-        {/* Twitter Cards */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content="Suscom Energy Solutions | Industrial Automation Products"
+          content="Servo Cables, Industrial Automation Cables | Suscom Energy"
         />
         <meta
           name="twitter:description"
-          content="Explore premium automation cables and connectors with global delivery."
+          content="Leading Indian manufacturer of Servo Cables, Industrial Automation Cables, Connectors and Cable Assemblies."
         />
         <meta name="twitter:image" content={aboutImageList[0] || ""} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Suscom Energy Solutions",
+            url: "https://suscomenergy.com",
+            logo: "https://suscomenergy.com/logo.png",
+            description:
+              "Manufacturer of Servo Cables, Industrial Automation Cables, Connectors and Cable Assemblies in India.",
+            areaServed: "India",
+          })}
+        </script>
       </Helmet>
 
-      <div>
-        {/* Slideshow Section */}
-        <Slideshow HomePageCount={HomePageCount} />
+      {/* ================= ONLY ONE H1 ================= */}
+      <h1 className="visually-hidden">
+        Servo Cables, Industrial Automation Cables, Connectors & Cable
+        Assemblies Manufacturer in India
+      </h1>
 
-        {/* About Section */}
-        <About navigate={navigate} />
+      {/* ================= HOME PAGE SECTIONS ================= */}
+      <Slideshow />
 
-        {/* Product Slider */}
-        <ProductSlider products={products} />
+      <HomeAboutSection navigate={navigate} />
 
-        {/* OEM Partners */}
-        <OEMPartners
-          className="Home-Border"
-          images={aboutImageList}
-          title=""
-          speed={10}
-        />
+      <ProductSlider products={products} />
 
-        {/* WhatsApp Button */}
-        <div className="text-center mt-4">
-          <a
-            href={`https://wa.me/${whatsappNumber}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-success btn-lg whatsapp-button"
-          >
-            Chat on WhatsApp <FaWhatsapp />
-          </a>
-        </div>
-      </div>
+      {/* ⭐ Now pulls from the shared assets/partners folder — same logos
+          as the About page, no duplicate upload needed */}
+      <OEMPartners
+        className="Home-Border"
+        images={partnerLogoList}
+        speed={1}
+      />
+
+      {/* Floating WhatsApp CTA — stays reachable while scrolling */}
+      <a
+        href={`https://wa.me/${whatsappNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="home-whatsapp-float"
+        aria-label="Chat on WhatsApp"
+        style={{
+          position: "fixed",
+          bottom: "24px",
+          right: "24px",
+          width: "56px",
+          height: "56px",
+          borderRadius: "50%",
+          background: "#25d366",
+          color: "#fff",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "1.6rem",
+          boxShadow: "0 6px 18px rgba(0, 0, 0, 0.2)",
+          zIndex: 1040,
+        }}
+      >
+        <FaWhatsapp />
+      </a>
     </>
   );
 }

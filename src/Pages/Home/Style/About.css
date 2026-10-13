@@ -1,211 +1,338 @@
-/* -----------------------------------------
-   GLOBAL ANIMATION
------------------------------------------ */
-.about-page {
-  animation: fadeIn 0.6s ease-in-out;
+/* ==========================================================
+   About.css — Home page "About" section
+   Extracted from the inline <style> block so it can be
+   imported normally (./Style/About.css) instead of injected
+   as a <style> tag on every render.
+   ========================================================== */
+
+.hab-section {
+  --ink: #14283d;
+  --ink-soft: #4c5c6e;
+  --line: #dde3e9;
+  --accent: #c9631a;
+  --accent-dark: #a54f13;
+  --surface: #f6f8fa;
+  padding: clamp(32px, 6vw, 56px) 0;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* ---------------------------------------------------------
+   Intro
+   --------------------------------------------------------- */
+.hab-badge {
+  display: inline-block;
+  background: rgba(201, 99, 26, 0.1);
+  color: var(--accent-dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 20px;
+  border-radius: 30px;
+  margin-bottom: 20px;
 }
 
-/* Fade-up */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0px);
-  }
+.hab-intro {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto clamp(32px, 6vw, 56px);
 }
 
-.row {
-  animation: fadeUp 0.7s ease forwards;
+.hab-intro h2 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.2;
 }
 
-/* -----------------------------------------
-   MAIN HEADING
------------------------------------------ */
-.main-heading {
-  font-size: 38px;
-  font-weight: 800;
-  color: #1b1b1b;
+.hab-intro p {
+  color: var(--ink-soft);
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  line-height: 1.65;
+  margin: 0;
 }
 
-.main-heading span {
-  color: #2193b0;
+/* ---------------------------------------------------------
+   Image + text rows
+   --------------------------------------------------------- */
+.hab-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+  margin-bottom: clamp(32px, 6vw, 56px);
 }
 
-.sub-text {
-  font-size: 17px;
-  color: #555;
-  max-width: 700px;
-  line-height: 1.7;
+.hab-row.reverse {
+  flex-direction: row-reverse;
 }
 
-/* -----------------------------------------
-   SECTION TITLES
------------------------------------------ */
-.section-title {
-  font-size: 28px;
-  font-weight: 800;
-  margin-bottom: 18px;
-  position: relative;
+.hab-media-col {
+  flex: 1 1 42%;
+  min-width: 0;
 }
 
-.section-title::after {
-  content: "";
-  width: 60px;
-  height: 3px;
-  background: linear-gradient(90deg, #1b74b7, #00c6ff);
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  border-radius: 10px;
+.hab-copy-col {
+  flex: 1 1 58%;
+  min-width: 0;
 }
 
-/* -----------------------------------------
-   SECTION TEXT
------------------------------------------ */
-.section-text {
-  font-size: 17px;
-  line-height: 1.9;
-  color: #4a4a4a;
-  background: rgba(0, 123, 255, 0.03);
-  padding: 18px;
-  border-left: 4px solid #1b74b7;
-  border-radius: 10px;
-}
-
-/* -----------------------------------------
-   IMAGES
------------------------------------------ */
-.about-img {
+.hab-media-col img {
   width: 100%;
-  border-radius: 12px;
-  object-fit: cover;
-  transition: 0.4s ease;
-}
-
-.about-img:hover {
-  transform: scale(1.05);
-}
-
-/* -----------------------------------------
-   SWIPER FULL RESPONSIVE
------------------------------------------ */
-.about-slider {
-  width: 100% !important;
-  max-width: 500px !important;
-  margin: 0 auto;
-  
-}
-
-.swiper-slide img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-
-}
-
-/* Pagination style */
-.swiper-pagination-bullet {
-  background: #2193b0;
-  opacity: 0.4;
-}
-
-.swiper-pagination-bullet-active {
-  background: #0056b3;
-  transform: scale(1.3);
-  opacity: 1;
-}
-
-/* -----------------------------------------
-   CONTACT BUTTON
------------------------------------------ */
-.contact-btn {
-  background: #111;
-  color: #fff;
-  padding: 12px 35px;
   border-radius: 8px;
-  font-size: 18px;
-  border: none;
-  transition: 0.3s;
+  display: block;
+  box-shadow: 0 12px 30px rgba(20, 40, 61, 0.12);
 }
 
-.contact-btn:hover {
-  background: #2193b0;
+.hab-copy-col h3 {
+  font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.hab-copy-col p {
+  color: var(--ink-soft);
+  font-size: clamp(0.92rem, 1.6vw, 1.02rem);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.hab-vision-lead {
+  font-size: clamp(1.05rem, 2.2vw, 1.3rem) !important;
+  color: var(--ink) !important;
+  font-weight: 500;
+  line-height: 1.5 !important;
+  margin-bottom: 20px !important;
+}
+
+.hab-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hab-pillar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hab-pillar span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+/* ---------------------------------------------------------
+   Stats strip
+   --------------------------------------------------------- */
+.hab-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  text-align: center;
+  padding: clamp(20px, 4vw, 36px) 0;
+  margin-bottom: clamp(32px, 6vw, 56px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.hab-stat {
+  padding: 8px 20px;
+}
+
+.hab-stat .hab-stat-num {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.hab-stat .hab-stat-label {
+  font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+/* ---------------------------------------------------------
+   CTA
+   --------------------------------------------------------- */
+.hab-cta-row {
+  text-align: center;
+  margin-bottom: clamp(40px, 7vw, 64px);
+}
+
+.hab-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  max-width: 320px;
+}
+
+.hab-cta:hover {
+  background: var(--accent-dark);
+}
+
+/* ---------------------------------------------------------
+   Why work with us
+   --------------------------------------------------------- */
+.hab-why-heading {
+  text-align: center;
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 36px;
+}
+
+.hab-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hab-why-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 26px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.hab-why-card:hover {
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
-/* -----------------------------------------
-   WHY DIFFERENT SECTION
------------------------------------------ */
-.why-box {
-  background: #0e0e0e;
-  color: #fff;
-  border-radius: 15px;
+@media (prefers-reduced-motion: reduce) {
+  .hab-why-card {
+    transition: none;
+  }
+  .hab-why-card:hover {
+    transform: none;
+  }
 }
 
-.why-card {
-  background: #fff;
-  color: #222;
-  padding: 20px;
-  border-radius: 12px;
-  transition: 0.3s;
+.hab-why-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
 }
 
-.why-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
-}
-.p-5 {
-  padding: 4rem !important;
+.hab-why-card p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
 }
 
-/* -----------------------------------------
+/* ===========================================================
    RESPONSIVE BREAKPOINTS
------------------------------------------ */
+   Mobile-first content, refined top-down from desktop so each
+   rule below only overrides what actually needs to change.
+   =========================================================== */
 
-/* Tablet */
-@media (max-width: 768px) {
-  .main-heading {
-    font-size: 30px;
-  }
-  .section-title {
-    font-size: 22px;
-  }
-  .sub-text {
-    font-size: 15px;
+/* Small laptops / tablets landscape */
+@media (max-width: 991.98px) {
+  .hab-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-slider {
-    max-width: 320px;
+  .hab-row {
+    gap: clamp(20px, 4vw, 32px);
   }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .p-5 {
-    padding: 1.5rem !important;
+/* Tablets portrait — stack image/text rows */
+@media (max-width: 767.98px) {
+  .hab-row,
+  .hab-row.reverse {
+    flex-direction: column;
+    gap: 20px;
   }
-  .main-heading {
-    font-size: 26px;
+
+  .hab-media-col,
+  .hab-copy-col {
+    flex: 1 1 100%;
+    width: 100%;
   }
-  .section-text {
-    font-size: 15px;
+
+  .hab-stat {
+    padding: 8px 14px;
   }
-  .why-title {
-    font-size: 26px;
+
+  .hab-badge {
+    font-size: 0.8rem;
+    padding: 7px 16px;
   }
-  .why-card {
-    padding: 15px;
+}
+
+/* Large phones */
+@media (max-width: 575.98px) {
+  .hab-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hab-stats {
+    justify-content: space-between;
+  }
+
+  .hab-stat {
+    flex: 1 1 45%;
+    padding: 8px 10px;
+  }
+
+  .hab-why-card {
+    padding: 20px;
+  }
+
+  .hab-pillar {
+    font-size: 0.8rem;
+    padding: 6px 14px;
+  }
+}
+
+/* Small phones — tighten spacing further and let the CTA
+   take the full tap-friendly width */
+@media (max-width: 399.98px) {
+  .hab-intro {
+    margin-bottom: 28px;
+  }
+
+  .hab-stats {
+    padding: 16px 0;
+  }
+  .hab-copy-col{
+    padding: 10px;
+  }
+
+  .hab-stat .hab-stat-num {
+    font-size: 1.4rem;
+  }
+
+  .hab-cta {
+    max-width: 90%;
+    padding: 0.75rem 1.4rem;
+  }
+
+  .hab-why-card {
+    padding: 16px;
   }
 }

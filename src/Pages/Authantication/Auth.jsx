@@ -3,7 +3,8 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth, db } from "../../Firebase";
 import { doc, getDoc } from "firebase/firestore";
 import { useNavigate } from "react-router-dom";
-import "./Auth.css"
+import { Helmet } from "react-helmet-async";
+import "./Auth.css";
 
 const Auth = () => {
   const [email, setEmail] = useState("");
@@ -15,7 +16,6 @@ const Auth = () => {
 
     try {
       const cred = await signInWithEmailAndPassword(auth, email, password);
-
       const snap = await getDoc(doc(db, "users", cred.user.uid));
 
       if (!snap.exists() || snap.data().role !== "admin") {
@@ -30,29 +30,36 @@ const Auth = () => {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Admin Login</h2>
+    <>
+      <Helmet>
+        <title>Admin Login</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
 
-        <form onSubmit={handleLogin}>
-          <input
-            type="email"
-            placeholder="Admin Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+      <div className="auth-container">
+        <div className="auth-card">
+          <h2>Admin Login</h2>
 
-          <input
-            type="password"
-            placeholder="Admin Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          <form onSubmit={handleLogin}>
+            <input
+              type="email"
+              placeholder="Admin Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-          <button type="submit">Login</button>
-        </form>
+            <input
+              type="password"
+              placeholder="Admin Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <button type="submit">Login</button>
+          </form>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

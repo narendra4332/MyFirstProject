@@ -1,9 +1,11 @@
 export const defaultCategories = [
-  "Semens servo ready cable",
-  "Mitsubishi servo ready cable",
-  "Yaskawa servo ready cable",
-  "Delta servo ready cable",
-  "Schneider servo ready cable",
-  "Fanuc servo ready cable"
+  "Servo Power Cable",
+  "Servo Encoder Cable",
+  "Servo Brake  Cable",
+  "Hybrid Servo Cable",
+  "Programming Cable",
+  "Communication Cable",
+  "Drag Chain Cable",
+  "Industrial Ethernet Cable",
+  "Industrial Connectors"
 ];
-

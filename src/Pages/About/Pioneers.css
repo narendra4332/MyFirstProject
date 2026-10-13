@@ -1,107 +1,129 @@
+.pioneers {
+  /* background: linear-gradient(180deg, #fbfbfd 0%, #ffffff 100%); */
+  /* padding: 70px 0; */
+}
 
+.pioneers-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pioneers-tag {
+  display: inline-block;
+  width: fit-content;
+  background: rgba(217, 123, 28, 0.1);
+  color: #d97b1c;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 14px;
+  border-radius: 20px;
+}
 
 .pioneers-title {
-  font-size: 35px;
-  font-weight: 700;
-  /* color: #FFF; */
-  margin-bottom: 0px;
+  font-size: 34px;
+  font-weight: 800;
+  color: #16293c;
+  margin: 0;
   position: relative;
-  display: inline-block;
 }
 
 .pioneers-desc {
-font-size: 17px;
-  /* color: #FFF; */
-  max-width: 700px;
-  line-height: 1.6;
-  padding-bottom: 20PX;
+  font-size: 16px;
+  color: #5a6472;
+  max-width: 760px;
+  line-height: 1.7;
+  margin-bottom: 45px;
 }
 
 .pioneers-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 40px;
+  gap: 30px;
   justify-content: center;
 }
 
 .pioneer-card {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
-  background: #fff;
-  padding: 30px 20px;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  text-align: left;
-  background: url("./Images1/BG-Designe.png");
-  
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  gap: 24px;
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 18px;
+  border: 1px solid #f0f1f4;
+  box-shadow: 0 6px 20px rgba(22, 41, 60, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+/* left accent bar */
+.pioneer-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(180deg, #d97b1c, #f4a341);
 }
 
 .pioneer-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 16px 32px rgba(22, 41, 60, 0.12);
+  border-color: #f4d9b8;
 }
 
-.pioneer-image img {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 4px solid #fff;
+.pioneer-image {
+  position: relative;
   flex-shrink: 0;
 }
 
-.pioneer-name {
-  display: inline-block;
-  /* background: linear-gradient(135deg, #d32f2f, #a31010); */
+.pioneer-image img {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fdf1e2;
+}
+
+.badge {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d97b1c;
   color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-radius: 10px;
-  padding: 10px 20px;
-  margin-bottom: 12px;
-  /* box-shadow: 0 4px 10px rgba(211, 47, 47, 0.4); */
-  /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
-  /* text-align: center; */
+  border-radius: 50%;
+  font-size: 14px;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(217, 123, 28, 0.4);
 }
 
-/* .pioneer-name:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 14px rgba(211, 47, 47, 0.6);
-} */
-
-.pioneer-card h3 {
-  /* background: linear-gradient(135deg, #d32f2f, #a31010); */
-  /* background: linear-gradient(135deg, #d32f2f, #ff6b6b); */
-  background: #fff;
-
-  padding: 8px 20px;
-  border-radius: 3px;
-  /* border: 1px solid #fff; */
-  font-size: 15px;
+.pioneer-info h3 {
+  font-size: 19px;
   font-weight: 700;
-  margin-bottom: 5px;
   color: #16293c;
-  /* line-height: 1; */
+  margin: 0 0 8px 0;
 }
 
-.pioneer-card .role {
-  background-color: #fff;
-  padding: 5px 20px;
-  border-radius: 3px;
-  /* border: 1px solid #fff; */
-  font-size: 12px;
-  color: #16293c;
-  font-weight: 600;
-  /* margin-bottom: 0px; */
+.pioneer-info .role {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #d97b1c;
   text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #fdf1e2;
 }
 
 /* 📱 Tablet & Mobile Responsive */
@@ -109,33 +131,28 @@ font-size: 17px;
   .pioneer-card {
     flex-direction: column;
     text-align: center;
-    padding: 20px;
+    padding: 30px 22px;
   }
 
-  .pioneer-image img {
-    width: 150px;
-    height: 150px;
-    margin-bottom: 15px;
+  .pioneer-card::before {
+    width: 100%;
+    height: 5px;
+    top: 0;
+    left: 0;
   }
 
-  .pioneer-name {
-    padding: 8px 16px;
-    font-size: 14px;
-  }
-
-  .pioneer-card h3 {
-    font-size: 16px;
-  }
-
-  .pioneer-card .role {
-    font-size: 12px;
+  .pioneer-info .role {
+    border-bottom: none;
   }
 }
 
 @media (max-width: 480px) {
+  .pioneers {
+    padding: 45px 0;
+  }
 
   .pioneers-title {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .pioneers-desc {
@@ -143,26 +160,16 @@ font-size: 17px;
     margin-bottom: 30px;
   }
 
-  .pioneer-card {
-    gap: 12px;
-    padding: 16px;
-  }
-
   .pioneer-image img {
-    width: 150px;
-    height: 150px;
+    width: 100px;
+    height: 100px;
   }
 
-  .pioneer-name {
-    font-size: 13px;
-    padding: 6px 14px;
+  .pioneer-info h3 {
+    font-size: 16px;
   }
 
-  .pioneer-card h3 {
-    font-size: 15px;
-  }
-
-  .pioneer-card .role {
-    font-size: 11px;
+  .pioneer-info .role {
+    font-size: 11.5px;
   }
 }

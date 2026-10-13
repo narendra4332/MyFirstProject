@@ -1,0 +1,167 @@
+.train-slider-container {
+  --tp-ink: #16293c;
+  --tp-ink-soft: #5b6b7a;
+  --tp-accent: #c8671e;
+  --tp-line: #e3e8ed;
+
+  width: 100%;
+  overflow: hidden;
+  padding: 48px 0;
+  position: relative;
+  background: #f7f9fb;
+}
+
+/* ---------- Heading ---------- */
+.train-heading-wrap {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.train-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--tp-accent);
+  margin-bottom: 8px;
+}
+
+.train-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--tp-ink);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Track wrapper with edge fade ---------- */
+.train-track-wrap {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 60px,
+    #000 calc(100% - 60px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 60px,
+    #000 calc(100% - 60px),
+    transparent 100%
+  );
+}
+
+/* Train movement track — width is auto (max-content), so it always
+   matches the actual number of partners. Moving exactly -50% always
+   scrolls through one full, non-duplicated set, regardless of count. */
+.train-track {
+  display: flex;
+  width: max-content;
+  animation: trainMove var(--train-speed, 18s) linear infinite;
+}
+
+.train-slider-container:hover .train-track {
+  animation-play-state: paused;
+}
+
+/* Each partner logo card */
+.train-box {
+  width: 220px;
+  height: 140px;
+  flex-shrink: 0;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.train-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--tp-line);
+  border-radius: 10px;
+  padding: 16px;
+  filter: grayscale(100%);
+  opacity: 0.75;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.train-box img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(22, 41, 60, 0.1);
+}
+
+/* Keyframe animation (continuous slide) */
+@keyframes trainMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .train-track {
+    animation: none;
+  }
+}
+
+/* RESPONSIVE CSS */
+@media (max-width: 768px) {
+  .train-slider-container {
+    padding: 36px 0;
+  }
+
+  .train-box {
+    width: 160px;
+    height: 100px;
+  }
+
+  .train-title {
+    font-size: 20px;
+  }
+
+  .train-track-wrap {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 30px,
+      #000 calc(100% - 30px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 30px,
+      #000 calc(100% - 30px),
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 480px) {
+  .train-box {
+    width: 130px;
+    height: 80px;
+    padding: 6px;
+  }
+
+  .train-box img {
+    padding: 10px;
+  }
+
+  .train-title {
+    font-size: 17px;
+  }
+}

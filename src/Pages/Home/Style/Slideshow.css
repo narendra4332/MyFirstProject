@@ -1,25 +1,41 @@
-/* MAIN SLIDESHOW CONTAINER */
+/* MAIN SLIDESHOW CONTAINER — layout/height only. The background image
+   itself is no longer set here; it's rendered as stacked .hs-bg-layer
+   divs (see below) so the slide change can crossfade via opacity,
+   which CSS can actually animate — background-image cannot. */
 .slideshow-container {
   width: 100%;
   height: 90vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;   /* ⭐ BACKGROUND FIXED */
   position: relative;
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: background-image 1s ease-in-out;
 }
 
-/* DARK OVERLAY */
+/* BACKGROUND LAYERS — one per slide, stacked and crossfaded */
+.hs-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* desktop only — see mobile override below */
+  opacity: 0;
+  transition: opacity 1.1s ease-in-out;
+}
+.hs-bg-layer.is-active {
+  opacity: 1;
+}
+
+/* DARK OVERLAY — a flat fallback; Slideshow.jsx layers a directional
+   gradient on top of this via its own scoped .hs-hero .overlay rule,
+   which wins on specificity. Kept here so the hero still reads
+   correctly if that inline style is ever removed. */
 .overlay {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: rgba(10, 10, 10, 0.45);
-
+  background: rgba(15, 27, 41, 0.55);
 }
 
 /* TEXT CONTAINER */
@@ -33,41 +49,43 @@
   animation: fadeIn 1s ease-in-out;
 }
 
-/* TITLE */
-.text-style h1 {
-  font-size: clamp(1.5rem, 3vw, 2.5rem); /* Auto-scale responsive */
+/* TITLE — the hero heading is an <h2> (the page's single <h1> is a
+   visually-hidden SEO heading elsewhere on Home.jsx), so this targets h2. */
+.text-style h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 700;
   margin-bottom: 10px;
-  letter-spacing: 1px;
+  letter-spacing: 0.3px;
 }
 
 /* DESCRIPTION */
 .text-style p {
-  font-size: clamp(1rem, 2vw, 1.2rem); /* Auto-scale responsive */
-  margin-bottom: 25px;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  margin: 0 auto 25px;
   opacity: 0.95;
   line-height: 1.5;
 }
 
-/* BUTTON */
+/* BUTTON — legacy class, kept for any other place still using it.
+   Slideshow.jsx itself now uses .hs-btn-primary / .hs-btn-secondary,
+   styled with the site's accent color instead of this button. */
 .slide-button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 14px 32px;
   font-size: clamp(0.9rem, 2vw, 1.1rem);
-  background: #2193b0;
+  background: #c9631a;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: 0.3s ease;
-  font-weight: 500;
+  transition: 0.2s ease;
+  font-weight: 600;
 }
 
 .slide-button:hover {
-  background: #176d84;
-  transform: translateY(-3px);
+  background: #a54f13;
 }
 
 /* ANIMATION */
@@ -96,6 +114,10 @@
     padding: 10px;
   }
 
+  .hs-bg-layer {
+    background-attachment: scroll; /* fixed backgrounds are unreliable on mobile browsers */
+  }
+
   .slide-button {
     padding: 10px 22px;
   }
@@ -104,30 +126,26 @@
 /* SMALL MOBILE (very small screens) */
 @media (max-width: 480px) {
   .slideshow-container {
-    height: 55vh;
+    height: 100%;
   }
+
   .text-style {
     padding: 20px;
     margin-top: 50px;
   }
-  .text-style h1 {
-  font-size: clamp(1.2rem, 2vw, 2rem); /* Auto-scale responsive */
-  font-weight: 700;
-  margin-bottom: 10px;
-  letter-spacing: 1px;
-}
-.text-style p {
-  font-size: clamp(0.9rem, 2vw, 1.2rem); /* Auto-scale responsive */
 
-}
+  .text-style h2 {
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
 
+  .text-style p {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+  }
 
   .slide-button {
     padding: 8px 18px;
-  }
-}
-@media (max-width: 768px) {
-  .slideshow-container {
-    background-attachment: scroll; /* Mobile-friendly */
   }
 }

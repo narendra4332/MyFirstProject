@@ -3,6 +3,12 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../Firebase";
 import { defaultCategories } from "./Data/categories"; // 🔥 Imported
 import "./Style/addProductForm.css";
+import BasicInformation from "./FormSections/BasicInformation";
+import ProductImages from "./FormSections/ProductImages";
+import ProductDescription from "./FormSections/ProductDescription";
+import TechnicalSpecifications from "./FormSections/TechnicalSpecifications";
+import SEOSection from "./FormSections/SEOSection";
+import ProductSettings from "./FormSections/ProductSettings";
 
 function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
   const [categories, setCategories] = useState([]);
@@ -29,6 +35,39 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
 
     fetchCategories();
   }, []);
+
+  useEffect(() => {
+    if (!newProduct.Name) return;
+
+    const slug = newProduct.Name
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    setNewProduct((prev) => ({
+      ...prev,
+      Slug: slug,
+    }));
+  }, [newProduct.Name]);
+
+  useEffect(() => {
+    if (!newProduct.Name) return;
+
+    setNewProduct((prev) => ({
+      ...prev,
+      MetaTitle: `${newProduct.Name} | Suscom Energy Solutions`,
+    }));
+  }, [newProduct.Name]);
+
+  useEffect(() => {
+    if (!newProduct.Name) return;
+
+    setNewProduct((prev) => ({
+      ...prev,
+      MetaDescription: `Buy ${newProduct.Name} manufactured by Suscom Energy Solutions. High-quality industrial automation cable with PAN India delivery.`,
+    }));
+  }, [newProduct.Name]);
 
   // 🔹 ImgBB Image Upload Function
   const handleImageUpload = async (file) => {
@@ -67,47 +106,34 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
 
   return (
     <div className="add-product-form p-4 mb-2 shadow-sm rounded">
-      <input
-        type="text"
-        className="form-control mb-2"
-        placeholder="Product Name"
-        value={newProduct.Name}
-        onChange={(e) => setNewProduct({ ...newProduct, Name: e.target.value })}
+
+      <BasicInformation
+        newProduct={newProduct}
+        setNewProduct={setNewProduct}
+        categories={categories}
       />
 
-      <select
-        className="form-control mb-2"
-        value={newProduct.Category || ""}
-        onChange={(e) =>
-          setNewProduct({ ...newProduct, Category: e.target.value })
-        }
-      >
-        <option value="">Select Category</option>
-
-        {categories.map((category, index) => (
-          <option key={index} value={category}>
-            {category}
-          </option>
-        ))}
-      </select>
-
-      <input
-        type="file"
-        className="form-control mb-2"
-        accept="image/*"
-        onChange={(e) => handleImageUpload(e.target.files[0])}
+      <ProductImages
+        newProduct={newProduct}
+        loading={loading}
+        handleImageUpload={handleImageUpload}
       />
-
-      {loading && <p className="text-info">Uploading Image...</p>}
-
-      {newProduct.ImageURL && (
-        <img
-          src={newProduct.ImageURL}
-          className="img-thumbnail mb-2"
-          style={{ maxWidth: "150px" }}
-          alt="Product"
-        />
-      )}
+      <ProductDescription
+        newProduct={newProduct}
+        setNewProduct={setNewProduct}
+      />
+      <TechnicalSpecifications
+        newProduct={newProduct}
+        setNewProduct={setNewProduct}
+      />
+      <SEOSection
+        newProduct={newProduct}
+        setNewProduct={setNewProduct}
+      />
+      <ProductSettings
+        newProduct={newProduct}
+        setNewProduct={setNewProduct}
+      />
 
       <button
         type="button"
@@ -116,6 +142,7 @@ function ProductForm({ newProduct, setNewProduct, handleAddProduct }) {
       >
         Add Product
       </button>
+
     </div>
   );
 }
